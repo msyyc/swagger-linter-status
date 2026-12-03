@@ -13,7 +13,11 @@
         font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
       main { max-width: 1800px; margin: auto; padding: 16px; }
-      .table-container { overflow: auto; max-height: calc(100dvh - 32px); }
+      .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 16px; }
+      .summary > div { padding: 12px 16px; border: 1px solid #d1d9e0; border-radius: 6px; }
+      .summary dt { font-weight: 600; }
+      .summary dd { margin: 4px 0 0; font-size: 28px; font-weight: 600; }
+      .table-container { overflow: auto; max-height: 75dvh; }
       .table-container:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
       table { width: 100%; min-width: 1320px; border-collapse: separate; border-spacing: 0; }
       th, td {
@@ -44,6 +48,7 @@
       code { padding: 2px 4px; background: #afb8c133; border-radius: 4px; }
       @media (prefers-color-scheme: dark) {
         body { color: #e6edf3; background: #0d1117; }
+        .summary > div { border-color: #3d444d; }
         th, td { border-color: #3d444d; }
         th:first-child, td:first-child { border-left-color: #3d444d; }
         th { background: #161b22; }
@@ -55,8 +60,16 @@
   </head>
   <body>
     <main>
+      <dl class="summary" aria-label="Rule summary">
+        <div><dt>Total error rules</dt><dd id="total-rules">-</dd></div>
+        <div><dt>Total valid error rules</dt><dd id="valid-rules">-</dd></div>
+        <div><dt>Total enabled rules</dt><dd id="enabled-rules">-</dd></div>
+        <div><dt>PR merged but rule not enabled</dt><dd id="merged-not-enabled">-</dd></div>
+        <div><dt>PRs in review</dt><dd id="review-prs">-</dd></div>
+        <div><dt>Rules not started</dt><dd id="not-started">-</dd></div>
+      </dl>
       <div class="table-container" role="region" aria-label="Swagger linter status table" tabindex="0">
-        <markdown-accessiblity-table><table role="table">
+        <markdown-accessiblity-table><table id="rules" role="table">
 <thead>
 <tr>
 <th>id</th>
@@ -1137,7 +1150,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1149,7 +1162,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1161,7 +1174,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1233,7 +1246,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1245,7 +1258,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1257,7 +1270,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1269,7 +1282,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1281,7 +1294,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1293,7 +1306,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1305,7 +1318,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1317,7 +1330,7 @@
 <td>-</td>
 <td>Doing</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1341,7 +1354,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1353,7 +1366,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1365,7 +1378,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1377,7 +1390,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1389,7 +1402,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1401,7 +1414,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1413,7 +1426,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1425,7 +1438,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1437,7 +1450,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1449,7 +1462,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1461,7 +1474,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1473,7 +1486,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1485,7 +1498,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1497,7 +1510,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1509,7 +1522,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1521,7 +1534,7 @@
 <td>-</td>
 <td>Not started</td>
 <td>Yes</td>
-<td>-</td>
+<td>No</td>
 <td>-</td>
 </tr>
 <tr>
@@ -1531,9 +1544,9 @@
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>Not started</td>
-<td>No</td>
 <td>-</td>
+<td>No</td>
+<td>No</td>
 <td>Need Mark to confirm with the ARM team.</td>
 </tr>
 <tr>
@@ -1543,9 +1556,9 @@
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>Not started</td>
-<td>No</td>
 <td>-</td>
+<td>No</td>
+<td>No</td>
 <td>No need; confirm with Mark.</td>
 </tr>
 <tr>
@@ -1555,14 +1568,15 @@
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>Done</td>
-<td>No</td>
 <td>-</td>
+<td>No</td>
+<td>No</td>
 <td>no need; context: <a href="https://github.com/Azure/typespec-azure/pull/5336" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5336/hovercard">#5336</a></td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
       </div>
     </main>
+    <script type="module" src="summary.mjs"></script>
   </body>
 </html>

@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { calculateSummary, readTable } from "../summary.mjs";
+
+const pr = "https://github.com/Azure/typespec-azure/pull/123";
+const row = (changes = {}) => ({
+  valid: "Yes", enabled: "No", status: "Done", merged: "-", prs: [], ...changes,
+});
+
+test("counts rules separately from distinct review PRs and excludes non-merged work", () => {
+  const rows = [
+    row({ enabled: "Yes" }),
+    row({ prs: [pr], merged: "2026-12-03" }),
+    row({ prs: [pr], merged: "2026-12-03" }),
+    row({ prs: [pr], status: "Doing" }),
+    row({ prs: [pr], status: "Doing" }),
+    row({ status: "Not started" }),
+    row({ valid: "No", status: "-" }),
+    row({ merged: "2026-12-03" }),
+  ];
+  assert.deepEqual(calculateSummary(rows), {
+    "total-rules": 8, "valid-rules": 7, "enabled-rules": 1,
+    "merged-not-enabled": 2, "review-prs": 1, "not-started": 1,
+  });
+  rows[5].enabled = "Yes";
+  rows[5].status = "Done";
+  assert.equal(calculateSummary(rows)["enabled-rules"], 2);
+  assert.equal(calculateSummary(rows)["not-started"], 0);
+});
+
+test("reads linked values by header and ignores issue links in the PR column", () => {
+  const cell = (textContent, links = []) => ({
+    textContent, querySelectorAll: () => links.map((href) => ({ href })),
+  });
+  const table = {
+    tHead: { rows: [{ cells: [
+      cell("Status"), cell("tsp linter PR"), cell("Enabled in Spec repo"),
+      cell("PR merged time"), cell("Is valid error rule"),
+    ] }] },
+    tBodies: [{ rows: [{ cells: [
+      cell(" Doing "), cell("", [pr + "/", pr.replace("/pull/", "/issues/")]),
+      cell(" Yes "), cell(" - "), cell(" Yes "),
+    ] }] }],
+  };
+  assert.deepEqual(readTable(table), [
+    row({ enabled: "Yes", status: "Doing", prs: [pr] }),
+  ]);
+});
+
+test("published table produces the agreed summaries", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const text = (value) => value.replace(/<[^>]*>/g, "").trim();
+  const table = html.match(/<table\b[^>]*>[\s\S]*?<\/table>/)[0];
+  const cells = (markup, tag) => Array.from(
+    markup.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, "g")),
+    ([, content]) => ({
+      textContent: text(content),
+      querySelectorAll: () => Array.from(content.matchAll(/href="([^"]+)"/g), ([, href]) => ({ href })),
+    }),
+  );
+  const parsed = {
+    tHead: { rows: [{ cells: cells(table.match(/<thead>([\s\S]*?)<\/thead>/)[1], "th") }] },
+    tBodies: [{ rows: Array.from(
+      table.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g),
+      ([, markup]) => ({ cells: cells(markup, "td") }),
+    ) }],
+  };
+  assert.deepEqual(calculateSummary(readTable(parsed)), {
+    "total-rules": 124, "valid-rules": 121, "enabled-rules": 64,
+    "merged-not-enabled": 29, "review-prs": 8, "not-started": 16,
+  });
+  const outputs = Object.fromEntries(
+    Object.keys(calculateSummary([])).map((id) => [id, { textContent: "-" }]),
+  );
+  let onChange;
+  globalThis.document = {
+    getElementById: (id) => id === "rules" ? parsed : outputs[id],
+  };
+  globalThis.MutationObserver = class {
+    constructor(callback) { onChange = callback; }
+    observe(target) { assert.equal(target, parsed); }
+  };
+  try {
+    await import("../summary.mjs?browser-test");
+    assert.equal(outputs["enabled-rules"].textContent, "64");
+    const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
+      (cell) => cell.textContent === "Enabled in Spec repo",
+    );
+    parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
+    onChange();
+    assert.equal(outputs["enabled-rules"].textContent, "63");
+  } finally {
+    delete globalThis.document;
+    delete globalThis.MutationObserver;
+  }
+});

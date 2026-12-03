@@ -57,6 +57,16 @@ test("reads linked values by header and ignores issue links in the PR column", (
   ]);
 });
 
+test("counts enabled rules only after completion, not while their PR is in review", () => {
+  const rows = [
+    row({ enabled: "Yes" }),
+    row({ enabled: "Yes", status: "Doing", prs: [pr] }),
+  ];
+  assert.equal(calculateSummary(rows)["enabled-rules"], 1);
+  rows[1].status = "Done";
+  assert.equal(calculateSummary(rows)["enabled-rules"], 2);
+});
+
 test("published table produces the agreed summaries", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const text = (value) => value.replace(/<[^>]*>/g, "").trim();
@@ -76,9 +86,14 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 124, "valid-rules": 121, "enabled-rules": 64,
+    "total-rules": 124, "valid-rules": 121, "enabled-rules": 59,
     "merged-not-enabled": 29, "review-prs": 17, "not-started": 16,
   });
+  const summary = calculateSummary(readTable(parsed));
+  assert.equal(
+    summary["valid-rules"],
+    summary["enabled-rules"] + summary["merged-not-enabled"] + summary["review-prs"] + summary["not-started"],
+  );
   const outputs = Object.fromEntries(
     Object.keys(calculateSummary([])).map((id) => [id, { textContent: "-" }]),
   );
@@ -92,14 +107,14 @@ test("published table produces the agreed summaries", async () => {
   };
   try {
     await import("../summary.mjs?browser-test");
-    assert.equal(outputs["enabled-rules"].textContent, "64");
+    assert.equal(outputs["enabled-rules"].textContent, "59");
     assert.equal(outputs["review-prs"].textContent, "17");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "63");
+    assert.equal(outputs["enabled-rules"].textContent, "58");
     const statusIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Status",
     );

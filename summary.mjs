@@ -9,7 +9,7 @@ export function calculateSummary(rows) {
   };
   for (const row of rows) {
     if (row.valid === "Yes") result["valid-rules"]++;
-    if (row.enabled === "Yes") result["enabled-rules"]++;
+    if (row.status === "Done" && row.enabled === "Yes") result["enabled-rules"]++;
     if (row.enabled === "No" && row.prs.length && row.merged && row.merged !== "-") {
       result["merged-not-enabled"]++;
     }

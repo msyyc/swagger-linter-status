@@ -8,23 +8,24 @@ const row = (changes = {}) => ({
   valid: "Yes", enabled: "No", status: "Done", merged: "-", prs: [], ...changes,
 });
 
-test("counts rules separately from distinct review PRs and excludes non-merged work", () => {
+test("counts reviews per rule, including shared PRs, and excludes non-merged work", () => {
   const rows = [
     row({ enabled: "Yes" }),
     row({ prs: [pr], merged: "2026-12-03" }),
     row({ prs: [pr], merged: "2026-12-03" }),
+    row({ prs: [pr, pr.replace("/123", "/456")], status: "Doing" }),
     row({ prs: [pr], status: "Doing" }),
-    row({ prs: [pr], status: "Doing" }),
+    row({ status: "Doing" }),
     row({ status: "Not started" }),
     row({ valid: "No", status: "-" }),
     row({ merged: "2026-12-03" }),
   ];
   assert.deepEqual(calculateSummary(rows), {
-    "total-rules": 8, "valid-rules": 7, "enabled-rules": 1,
-    "merged-not-enabled": 2, "review-prs": 1, "not-started": 1,
+    "total-rules": 9, "valid-rules": 8, "enabled-rules": 1,
+    "merged-not-enabled": 2, "review-prs": 2, "not-started": 1,
   });
-  rows[5].enabled = "Yes";
-  rows[5].status = "Done";
+  rows[6].enabled = "Yes";
+  rows[6].status = "Done";
   assert.equal(calculateSummary(rows)["enabled-rules"], 2);
   assert.equal(calculateSummary(rows)["not-started"], 0);
 });
@@ -68,7 +69,7 @@ test("published table produces the agreed summaries", async () => {
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
     "total-rules": 124, "valid-rules": 121, "enabled-rules": 64,
-    "merged-not-enabled": 29, "review-prs": 8, "not-started": 16,
+    "merged-not-enabled": 29, "review-prs": 17, "not-started": 16,
   });
   const outputs = Object.fromEntries(
     Object.keys(calculateSummary([])).map((id) => [id, { textContent: "-" }]),
@@ -84,12 +85,21 @@ test("published table produces the agreed summaries", async () => {
   try {
     await import("../summary.mjs?browser-test");
     assert.equal(outputs["enabled-rules"].textContent, "64");
+    assert.equal(outputs["review-prs"].textContent, "17");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
     onChange();
     assert.equal(outputs["enabled-rules"].textContent, "63");
+    const statusIndex = parsed.tHead.rows[0].cells.findIndex(
+      (cell) => cell.textContent === "Status",
+    );
+    parsed.tBodies[0].rows.find(
+      (row) => row.cells[statusIndex].textContent === "Doing",
+    ).cells[statusIndex].textContent = "Done";
+    onChange();
+    assert.equal(outputs["review-prs"].textContent, "16");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;

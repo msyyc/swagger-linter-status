@@ -1,5 +1,4 @@
 export function calculateSummary(rows) {
-  const reviewPrs = new Set();
   const result = {
     "total-rules": rows.length,
     "valid-rules": 0,
@@ -14,12 +13,9 @@ export function calculateSummary(rows) {
     if (row.enabled === "No" && row.prs.length && row.merged && row.merged !== "-") {
       result["merged-not-enabled"]++;
     }
-    if (row.status === "Doing") {
-      for (const pr of row.prs) reviewPrs.add(pr);
-    }
+    if (row.status === "Doing" && row.prs.length) result["review-prs"]++;
     if (row.status === "Not started") result["not-started"]++;
   }
-  result["review-prs"] = reviewPrs.size;
   return result;
 }
 

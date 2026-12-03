@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Swagger linter status</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0;
+        color: #1f2328;
+        background: #ffffff;
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main { max-width: 1800px; margin: auto; padding: 16px; }
+      .table-container { overflow: auto; max-height: calc(100dvh - 32px); }
+      .table-container:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+      table { width: 100%; min-width: 1200px; border-collapse: separate; border-spacing: 0; }
+      th, td {
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+        border-right: 1px solid #d1d9e0;
+        border-bottom: 1px solid #d1d9e0;
+        overflow-wrap: anywhere;
+      }
+      th { position: sticky; top: 0; z-index: 1; background: #f0f3f6; }
+      th:first-child, td:first-child { border-left: 1px solid #d1d9e0; }
+      th { border-top: 1px solid #d1d9e0; }
+      tbody tr:nth-child(even) { background: #f6f8fa; }
+      tbody tr:hover { background: #eaf3ff; }
+      th:nth-child(1), td:nth-child(1) { width: 3%; }
+      th:nth-child(2), td:nth-child(2) { width: 19%; }
+      th:nth-child(3), td:nth-child(3) { width: 26%; }
+      th:nth-child(4), td:nth-child(4) { width: 5%; }
+      th:nth-child(5), td:nth-child(5),
+      th:nth-child(6), td:nth-child(6) { width: 7%; white-space: nowrap; }
+      th:nth-child(7), td:nth-child(7) { width: 8%; }
+      th:nth-child(8), td:nth-child(8) { width: 8%; }
+      th:nth-child(9), td:nth-child(9) { width: 17%; }
+      a { color: #0969da; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      code { padding: 2px 4px; background: #afb8c133; border-radius: 4px; }
+      @media (prefers-color-scheme: dark) {
+        body { color: #e6edf3; background: #0d1117; }
+        th, td { border-color: #3d444d; }
+        th:first-child, td:first-child { border-left-color: #3d444d; }
+        th { background: #161b22; }
+        tbody tr:nth-child(even) { background: #161b22; }
+        tbody tr:hover { background: #172b45; }
+        a { color: #79c0ff; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="table-container" role="region" aria-label="Swagger linter status table" tabindex="0">
+        <markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>id</th>
+<th>swagger linter</th>
+<th>tsp lib / migration group</th>
+<th>tsp linter PR</th>
+<th>PR created time</th>
+<th>PR merged time</th>
+<th>Status</th>
+<th>Enabled in Spec repo</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/all-tracked-resources-must-have-delete.md">AllTrackedResourcesMustHaveDelete</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-resource-delete-operation.ts#L9">@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L101">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/api-host.md">ApiHost</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/api-version-parameter-required.md">ApiVersionParameterRequired</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/operation-missing-api-version.ts#L9">@azure-tools/typespec-azure-core/operation-missing-api-version</a>, @azure-tools/typespec-azure-resource-manager/arm-resource-operation</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L6">Yes</a><br>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/api-version-pattern.md">APIVersionPattern</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-version-format.ts#L7">@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-version-format</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L83">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/arm-resource-properties-bag.md">ArmResourcePropertiesBag</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-duplicate-property.ts#L13">@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L81">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/array-must-have-type.md">ArrayMustHaveType</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/array-schema-must-have-items.md">ArraySchemaMustHaveItems</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-additional-properties.md">AvoidAdditionalProperties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-no-record.ts#L11">@azure-tools/typespec-azure-resource-manager/arm-no-record</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L63">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-empty-response-schema.md">AvoidEmptyResponseSchema</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/body-top-level-properties.md">BodyTopLevelProperties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-envelope-property.ts#L17">@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L82">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/control-characters-not-allowed.md">ControlCharactersAreNotAllowed</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/definitions-properties-names-camel-case.md">DefinitionsPropertiesNamesCamelCase</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/casing-style.ts#L49">@azure-tools/typespec-azure-core/casing-style</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L10">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/delete-response-codes.md">DeleteResponseCodes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-delete-response-codes.ts#L10">@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes</a>, <a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-response-body.ts#L9">@azure-tools/typespec-azure-resource-manager/no-response-body</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L73">Yes</a><br><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L113">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/enum-must-have-type.md">EnumMustHaveType</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/enum-must-not-have-empty-value.md">EnumMustNotHaveEmptyValue</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/enum-must-respect-type.md">EnumMustRespectType</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/enum-unique-value.md">EnumUniqueValue</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/integer-type-must-have-format.md">IntegerTypeMustHaveFormat</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/invalid-verb-used.md">InvalidVerbUsed</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-location-header.md">LroLocationHeader</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/lro-location-header.ts#L23">@azure-tools/typespec-azure-resource-manager/lro-location-header</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L110">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-post-must-not-use-original-url-as-final-state.md">LroPostMustNotUseOriginalUriAsFinalState</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-status-codes-return-type-schema.md">LroStatusCodesReturnTypeSchema</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/missing-type-object.md">MissingTypeObject</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/name-property-definition-in-parameter.md">NamePropertyDefinitionInParameter</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/next-link-property-must-exist.md">NextLinkPropertyMustExist</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/no-duplicate-paths-for-scope-parameter.md">NoDuplicatePathsForScopeParameter</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/non-empty-client-name.md">NonEmptyClientName</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/operation-id-required.md">OperationIdRequired</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/one-underscore-in-operation-id.md">OperationIdSingleUnderscore</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/operations-api-implementation.md">OperationsAPIImplementation</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/operations-interface-missing.ts#L10">@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L116">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/operations-api-tenant-level-only.md">OperationsApiTenantLevelOnly</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/parameter-description-required.md">ParameterDescriptionRequired</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/require-docs.ts#L86">@azure-tools/typespec-azure-core/documentation-required</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L34">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/parameters-order.md">ParametersOrder</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-for-resource-action.md">PathForResourceAction</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-resource-type-name-camel-case.md">PathResourceTypeNameCamelCase</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-path-invalid-chars.ts#L13">@azure-tools/typespec-azure-resource-manager/arm-resource-path-segment-invalid-chars</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L91">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/provisioning-state-must-be-read-only.md">ProvisioningStateMustBeReadOnly</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state-rule.ts#L16">@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L92">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-patch-provisioning-state-specified.md">ProvisioningStateSpecifiedForLROPatch</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-put-provisioning-state-specified.md">ProvisioningStateSpecifiedForLROPut</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/provisioning-state-validation.md">ProvisioningStateValidation</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state-rule.ts#L16">@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L92">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/put-get-patch-response-schema.md">PutGetPatchResponseSchema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-operation-response.ts#L18">@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L90">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/put-response-codes.md">PutResponseCodes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-put-response-codes.ts#L9">@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L74">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resource-schema-tags.md">RequestSchemaForTrackedResourcesMustHaveTags</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/resource-name-restriction.md">ResourceNameRestriction</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-name-pattern.ts#L21">@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L86">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/response-schema-specified-for-success-status-code.md">ResponseSchemaSpecifiedForSuccessStatusCode</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-response-body.ts#L9">@azure-tools/typespec-azure-resource-manager/no-response-body</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L113">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/subscription-id-parameter-in-operations.md">SubscriptionIdParameterInOperations</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>46</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/system-data-definitions-common-types.md">SystemDataDefinitionsCommonTypes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-envelope-property.ts#L17">@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L82">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-extension-resources-are-not-allowed.md">TrackedExtensionResourcesAreNotAllowed</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-envelope-property.ts#L17">@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L82">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>48</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resource-beyond-thrid-level.md">TrackedResourceBeyondsThirdLevel</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.ts#L11">@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L94">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>49</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/unique-client-parameter-name.md">UniqueClientParameterName</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/unique-model-name.md">UniqueModelName</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>51</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/valid-response-code-required.md">ValidResponseCodeRequired</a></td>
+<td>TypeSpec structural</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>Yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td>52</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-secret-in-response.md">XMSSecretInResponse</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/secret-prop.ts#L21">@azure-tools/typespec-azure-resource-manager/secret-prop</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L124">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>53</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/parameters-in-point-get.md">ParametersInPointGet</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-query-in-point-op.ts#L14">@azure-tools/typespec-azure-resource-manager/no-query-in-point-op</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5273" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5273/hovercard">5273</a></td>
+<td>2026-08-20</td>
+<td>2026-09-03</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L127">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>54</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/get-collection-only-has-value-and-next-link.md">GetCollectionOnlyHasValueAndNextLink</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/list-response-envelope.ts#L35">@azure-tools/typespec-azure-resource-manager/list-response-envelope</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5358" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5358/hovercard">5358</a></td>
+<td>2026-09-01</td>
+<td>2026-09-04</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
+<td>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied.</td>
+</tr>
+<tr>
+<td>55</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-pageable-for-list-calls.md">XmsPageableForListCalls</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/list-response-envelope.ts#L35">@azure-tools/typespec-azure-resource-manager/list-response-envelope</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5379" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5379/hovercard">5379</a></td>
+<td>2026-09-02</td>
+<td>2026-09-07</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
+<td>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied. PR 6044 proposes retiring list-operation-missing-pageable.</td>
+</tr>
+<tr>
+<td>56</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/parameters-in-post.md">ParametersInPost</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-query-in-post.ts#L7">@azure-tools/typespec-azure-resource-manager/no-query-in-post</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5281" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5281/hovercard">5281</a></td>
+<td>2026-08-24</td>
+<td>2026-09-09</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L114">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>57</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/parameters-schema-as-type-object.md">ParametersSchemaAsTypeObject</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-model-request-body.ts#L5">@azure-tools/typespec-azure-resource-manager/use-model-request-body</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5361" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5361/hovercard">5361</a></td>
+<td>2026-09-01</td>
+<td>2026-09-18</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L128">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>58</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/guid-usage.md">GuidUsage</a></td>
+<td>@azure-tools/typespec-azure-resource-manager</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Done</td>
+<td>null</td>
+<td>no need; context: <a href="https://github.com/Azure/typespec-azure/pull/5336" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5336/hovercard">#5336</a></td>
+</tr>
+<tr>
+<td>59</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/anonymous-body-parameter.md">AvoidAnonymousParameter</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/no-unnamed-types.ts#L26">@azure-tools/typespec-azure-core/no-unnamed-types</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5522" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5522/hovercard">5522</a></td>
+<td>2026-09-20</td>
+<td>2026-10-15</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L33">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>60</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/collection-object-properties-naming.md">CollectionObjectPropertiesNaming</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/list-response-envelope.ts#L35">@azure-tools/typespec-azure-resource-manager/list-response-envelope</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5582" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5582/hovercard">5582</a></td>
+<td>2026-09-29</td>
+<td>2026-10-15</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
+<td>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied.</td>
+</tr>
+<tr>
+<td>61</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/subscriptions-and-resource-group-casing.md">SubscriptionsAndResourceGroupCasing</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/scope-path-segment-casing.ts#L7">@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5681" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5681/hovercard">5681</a></td>
+<td>2026-10-13</td>
+<td>2026-10-16</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L65">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>62</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/even-segmented-path-for-put-operation.md">EvenSegmentedPathForPutOperation</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-resource-path-for-put.ts#L14">@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5550" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5550/hovercard">5550</a></td>
+<td>2026-09-23</td>
+<td>2026-10-20</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L131">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>63</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/no-error-code-responses.md">NoErrorCodeResponses</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-standard-response-codes.ts#L37">@azure-tools/typespec-azure-resource-manager/use-standard-response-codes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5556" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5556/hovercard">5556</a></td>
+<td>2026-09-23</td>
+<td>2026-10-21</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L130">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>64</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/get-response-codes.md">GetResponseCodes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-standard-response-codes.ts#L37">@azure-tools/typespec-azure-resource-manager/use-standard-response-codes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5556" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5556/hovercard">5556</a></td>
+<td>2026-09-23</td>
+<td>2026-10-21</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L130">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>65</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/extension-resource-path-pattern.md">ExtensionResourcePathPattern</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-scope-for-extension-routing.ts#L11">@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5684" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5684/hovercard">5684</a></td>
+<td>2026-10-13</td>
+<td>2026-10-21</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L129">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>66</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/post-response-codes.md">PostResponseCodes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-empty-post-response.ts#L6">@azure-tools/typespec-azure-resource-manager/no-empty-post-response</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5638" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5638/hovercard">5638</a></td>
+<td>2026-10-08</td>
+<td>2026-10-29</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L68">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>67</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-error-content.md">LroErrorContent</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-standard-error.ts#L17">@azure-tools/typespec-azure-resource-manager/use-standard-error</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5451" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5451/hovercard">5451</a></td>
+<td>2026-09-11</td>
+<td>2026-10-29</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L77">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>68</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/delete-response-body-empty.md">DeleteResponseBodyEmpty</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-response-body.ts#L9">@azure-tools/typespec-azure-resource-manager/no-response-body</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5866" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5866/hovercard">5866</a></td>
+<td>2026-10-28</td>
+<td>2026-10-30</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L113">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>69</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-contains-resource-group.md">PathContainsResourceGroup</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-scope-path-standard-name.ts#L7">@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5859" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5859/hovercard">5859</a></td>
+<td>2026-10-28</td>
+<td>2026-10-30</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L122">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>70</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-contains-subscription-id.md">PathContainsSubscriptionId</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-scope-path-standard-name.ts#L7">@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5859" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5859/hovercard">5859</a></td>
+<td>2026-10-28</td>
+<td>2026-10-30</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L122">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>71</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-extension.md">LroExtension</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/lro-missing-polling-metadata.ts#L17">@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5652" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5652/hovercard">5652</a></td>
+<td>2026-10-09</td>
+<td>2026-11-04</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L111">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>72</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-long-running-operation-property.md">XMSLongRunningOperationProperty</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/lro-missing-polling-metadata.ts#L17">@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5652" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5652/hovercard">5652</a></td>
+<td>2026-10-09</td>
+<td>2026-11-04</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L111">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>73</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/repeated-path-info.md">RepeatedPathInfo</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-repeated-path-info.ts#L14">@azure-tools/typespec-azure-resource-manager/no-repeated-path-info</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5526" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5526/hovercard">5526</a></td>
+<td>2026-09-21</td>
+<td>2026-11-05</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L115">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>74</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/operation-id-noun-verb.md">OperationIdNounVerb</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-client-generator-core/src/rules/no-repeated-client-name.ts#L8">@azure-tools/typespec-client-generator-core/no-repeated-client-name</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5955" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5955/hovercard">5955</a></td>
+<td>2026-11-04</td>
+<td>2026-11-09</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L136">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>75</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/system-data-in-properties-bag.md">SystemDataInPropertiesBag</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/no-reserved-resource-property.ts#L26">@azure-tools/typespec-azure-resource-manager/no-reserved-resource-property</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5892" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5892/hovercard">5892</a></td>
+<td>2026-10-29</td>
+<td>2026-11-10</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L93">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>76</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/pageable-requires200-response.md">PageableRequires200Response</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/list-operation-missing-200-response.ts#L5">@azure-tools/typespec-azure-core/list-operation-missing-200-response</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c7-pagination-is-a-coherent-family-not-three-equivalent-checks">C7 - Pagination</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5959" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5959/hovercard">5959</a></td>
+<td>2026-11-04</td>
+<td>2026-11-10</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L47">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>77</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-pageable-must-have-corresponding-response.md">XmsPageableMustHaveCorrespondingResponse</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/list-response-envelope.ts#L35">@azure-tools/typespec-azure-resource-manager/list-response-envelope</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c7-pagination-is-a-coherent-family-not-three-equivalent-checks">C7 - Pagination</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">6044</a></td>
+<td>2026-11-10</td>
+<td>2026-11-13</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
+<td>Migration tracked in <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); shared with three previously completed migrations. Coverage/completion not implied.</td>
+</tr>
+<tr>
+<td>78</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/valid-formats.md">ValidFormats</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/no-generic-numeric.ts#L22">@azure-tools/typespec-azure-core/no-generic-numeric</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5975" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5975/hovercard">5975</a></td>
+<td>2026-11-05</td>
+<td>2026-11-10</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L23">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>79</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/default-in-enum.md">DefaultInEnum</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/use-known-enum-default.ts#L11">@azure-tools/typespec-azure-core/use-known-enum-default</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5973" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5973/hovercard">5973</a></td>
+<td>2026-11-05</td>
+<td>2026-11-10</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L12">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>80</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/delete-must-not-have-request-body.md">DeleteMustNotHaveRequestBody</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/no-request-body.ts#L12">@azure-tools/typespec-azure-core/no-request-body</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m3-get-and-delete-request-body-prohibition">M3 - Request-body prohibition</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5986" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5986/hovercard">5986</a></td>
+<td>2026-11-05</td>
+<td>2026-11-10</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L15">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>81</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/get-must-not-have-request-body.md">GetMustNotHaveRequestBody</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/no-request-body.ts#L12">@azure-tools/typespec-azure-core/no-request-body</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m3-get-and-delete-request-body-prohibition">M3 - Request-body prohibition</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5986" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5986/hovercard">5986</a></td>
+<td>2026-11-05</td>
+<td>2026-11-10</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L15">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>82</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/delete-operation-responses.md">DeleteOperationResponses</a></td>
+<td>-</td>
+<td>-</td>
+<td>2026-11-26</td>
+<td>2026-11-26</td>
+<td>Done</td>
+<td>null</td>
+<td><a href="https://github.com/Azure/typespec-azure/issues/5984" data-hovercard-type="issue" data-hovercard-url="/Azure/typespec-azure/issues/5984/hovercard">Support swagger linter rule <code class="notranslate">DeleteOperationResponses</code> in typespec · Issue #5984 · Azure/typespec-azure</a></td>
+</tr>
+<tr>
+<td>83</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/missing-xms-error-response.md">MissingXmsErrorResponse</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/require-error-decorator.ts#L13">@azure-tools/typespec-azure-resource-manager/require-error-decorator</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6028" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6028/hovercard">6028</a></td>
+<td>2026-11-09</td>
+<td>2026-11-12</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L78">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>84</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/patch-body-parameters-schema.md">PatchBodyParametersSchema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/46794f7bd3300609eb84df119eb7e96fa6989d58/packages/typespec-azure-resource-manager/src/rules/no-unsafe-patch-body-properties.ts#L38">@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5294" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5294/hovercard">5294</a></td>
+<td>2026-08-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>85</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/un-supported-patch-properties.md">UnSupportedPatchProperties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/46794f7bd3300609eb84df119eb7e96fa6989d58/packages/typespec-azure-resource-manager/src/rules/no-unsafe-patch-body-properties.ts#L38">@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5294" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5294/hovercard">5294</a></td>
+<td>2026-08-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>86</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/consistent-patch-properties.md">ConsistentPatchProperties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/46794f7bd3300609eb84df119eb7e96fa6989d58/packages/typespec-azure-resource-manager/src/rules/no-unsafe-patch-body-properties.ts#L38">@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5294" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5294/hovercard">5294</a></td>
+<td>2026-08-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>87</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/put-request-response-scheme-arm.md">PutRequestResponseSchemeArm</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-operation-response.ts#L18">@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5423" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5423/hovercard">5423</a></td>
+<td>2026-09-08</td>
+<td>-</td>
+<td>Doing</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L90">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>88</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-resource-in-put-response.md">XmsResourceInPutResponse</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/arm-resource-operation-response.ts#L18">@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5423" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5423/hovercard">5423</a></td>
+<td>2026-09-08</td>
+<td>-</td>
+<td>Doing</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L90">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>89</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-anonymous-types.md">AvoidAnonymousTypes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/no-unnamed-types.ts#L26">@azure-tools/typespec-azure-core/no-unnamed-types</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5551" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5551/hovercard">5551</a></td>
+<td>2026-09-23</td>
+<td>-</td>
+<td>Doing</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L33">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>90</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/description-must-not-be-node-name.md">DescriptionMustNotBeNodeName</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/require-docs.ts#L86">@azure-tools/typespec-azure-core/documentation-required</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5663" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5663/hovercard">5663</a></td>
+<td>2026-10-10</td>
+<td>-</td>
+<td>Doing</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L34">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>91</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/descriptive-description-required.md">DescriptiveDescriptionRequired</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-core/src/rules/require-docs.ts#L86">@azure-tools/typespec-azure-core/documentation-required</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5663" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5663/hovercard">5663</a></td>
+<td>2026-10-10</td>
+<td>-</td>
+<td>Doing</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L34">Yes</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>92</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/get-operation-must-not-be-long-running.md">GetOperationMustNotBeLongRunning</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1ddcc83d715903d58cc7a2f69caa7ededc23b8c5/packages/typespec-client-generator-core/src/rules/no-get-lro.ts#L6">@azure-tools/typespec-client-generator-core/no-get-lro</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/5889" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/5889/hovercard">5889</a></td>
+<td>2026-10-29</td>
+<td>2026-12-02</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/client-sdk.ts#L7">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>93</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/doc-link-locale.md">docLinkLocale</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/2c54b5c466fa02a869e15e1b757a20b70fdca819/packages/typespec-azure-core/src/rules/no-localized-doc-links.ts#L16">@azure-tools/typespec-azure-core/no-localized-doc-links</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c1-documentation-link-hygiene-can-have-one-owner-but-not-a-blind-mechanical-port">C1 - Documentation links</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6093" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6093/hovercard">6093</a></td>
+<td>2026-11-16</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>94</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-patch202.md">LroPatch202</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-standard-response-codes.ts#L37">@azure-tools/typespec-azure-resource-manager/use-standard-response-codes</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m4-patch-response-code-contract-subsumes-the-narrow-lro-202-check">M4 - PATCH response codes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6092" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6092/hovercard">6092</a></td>
+<td>2026-11-16</td>
+<td>2026-11-30</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L130">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>95</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/patch-response-codes.md">PatchResponseCodes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-standard-response-codes.ts#L37">@azure-tools/typespec-azure-resource-manager/use-standard-response-codes</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m4-patch-response-code-contract-subsumes-the-narrow-lro-202-check">M4 - PATCH response codes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6092" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6092/hovercard">6092</a></td>
+<td>2026-11-16</td>
+<td>2026-11-30</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L130">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>96</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/missing-default-response.md">MissingDefaultResponse</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/missing-error-response.ts#L11">@azure-tools/typespec-azure-resource-manager/missing-error-response</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c5-default-response-requirement-optionally-with-error-body-shape">C5 - Default-error response</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6038" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6038/hovercard">6038</a></td>
+<td>2026-11-10</td>
+<td>2026-11-26</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L79">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>97</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/required-default-response.md">RequiredDefaultResponse</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/missing-error-response.ts#L11">@azure-tools/typespec-azure-resource-manager/missing-error-response</a><br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c5-default-response-requirement-optionally-with-error-body-shape">C5 - Default-error response</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6038" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6038/hovercard">6038</a></td>
+<td>2026-11-10</td>
+<td>2026-11-26</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L79">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>98</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/get-collection-response-schema.md">GetCollectionResponseSchema</a></td>
+<td>@azure-tools/typespec-azure-resource-manager</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>99</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/nested-resources-must-have-list-operation.md">NestedResourcesMustHaveListOperation</a></td>
+<td>@azure-tools/typespec-azure-resource-manager<br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c6-required-collections-can-form-one-resource-scope-matrix">C6 - Required collections</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>100</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/top-level-resources-list-by-resource-group.md">TopLevelResourcesListByResourceGroup</a></td>
+<td><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c6-required-collections-can-form-one-resource-scope-matrix">C6 - Required collections</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>101</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/top-level-resources-list-by-subscription.md">TopLevelResourcesListBySubscription</a></td>
+<td>@azure-tools/typespec-azure-resource-manager<br><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c6-required-collections-can-form-one-resource-scope-matrix">C6 - Required collections</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>102</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-contains-resource-type.md">PathContainsResourceType</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/20ef4e81fe7deaf41ddd43abd43008daca0531e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.ts#L117">@azure-tools/typespec-azure-resource-manager/use-standard-resource-path</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6163" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6163/hovercard">6163</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>103</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-for-nested-resource.md">PathForNestedResource</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/20ef4e81fe7deaf41ddd43abd43008daca0531e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.ts#L117">@azure-tools/typespec-azure-resource-manager/use-standard-resource-path</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6163" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6163/hovercard">6163</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>104</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-for-tracked-resource-types.md">PathForTrackedResourceTypes</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/20ef4e81fe7deaf41ddd43abd43008daca0531e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.ts#L117">@azure-tools/typespec-azure-resource-manager/use-standard-resource-path</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6163" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6163/hovercard">6163</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>105</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-resource-provider-name-pascal-case.md">PathResourceProviderNamePascalCase</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/20ef4e81fe7deaf41ddd43abd43008daca0531e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.ts#L117">@azure-tools/typespec-azure-resource-manager/use-standard-resource-path</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6163" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6163/hovercard">6163</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>106</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resources-must-have-put.md">TrackedResourcesMustHavePut</a></td>
+<td><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m5-tracked-resource-lifecycle-completeness">M5 - Tracked-resource lifecycle</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>107</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resource-patch-operation.md">TrackedResourcePatchOperation</a></td>
+<td><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m5-tracked-resource-lifecycle-completeness">M5 - Tracked-resource lifecycle</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>108</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-resource-provider-match-namespace.md">PathResourceProviderMatchNamespace</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/20ef4e81fe7deaf41ddd43abd43008daca0531e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.ts#L117">@azure-tools/typespec-azure-resource-manager/use-standard-resource-path</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6163" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6163/hovercard">6163</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>109</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/private-endpoint-resource-schema-validation.md">PrivateEndpointResourceSchemaValidation</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/private-link-resource-schema.ts#L26">@azure-tools/typespec-azure-resource-manager/private-link-resource-schema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6165" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6165/hovercard">6165</a></td>
+<td>2026-11-25</td>
+<td>2026-11-27</td>
+<td>Done</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L119">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>110</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/required-properties-missing-in-resource-model.md">RequiredPropertiesMissingInResourceModel</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/24fc60e91108c8fddb047bfcf055013fc3d42570/packages/typespec-azure-resource-manager/src/rules/resource-envelope-schema.ts#L19">@azure-tools/typespec-azure-resource-manager/resource-envelope-schema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6164" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6164/hovercard">6164</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>111</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/azure-resource-tags-schema.md">AzureResourceTagsSchema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/24fc60e91108c8fddb047bfcf055013fc3d42570/packages/typespec-azure-resource-manager/src/rules/resource-envelope-schema.ts#L19">@azure-tools/typespec-azure-resource-manager/resource-envelope-schema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6164" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6164/hovercard">6164</a></td>
+<td>2026-11-25</td>
+<td>-</td>
+<td>Doing</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>112</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/mutability-with-read-only.md">MutabilityWithReadOnly</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>113</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/operations-api-response-schema.md">OperationsApiResponseSchema</a></td>
+<td><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c8-canonical-operations-response-template-ownership-before-new-lint">C8 - Canonical operations response</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>114</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/operations-api-schema-uses-common-types.md">OperationsApiSchemaUsesCommonTypes</a></td>
+<td><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#c8-canonical-operations-response-template-ownership-before-new-lint">C8 - Canonical operations response</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>115</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-enum-validation.md">XmsEnumValidation</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>116</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/unique-xms-enum-name.md">UniqueXmsEnumName</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>117</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-paths-must-overload-paths.md">XmsPathsMustOverloadPaths</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>118</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/default-error-response-schema.md">DefaultErrorResponseSchema</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/0f4ba28871eea6dc86f262fba4ca4e20aee03518/packages/typespec-azure-resource-manager/src/rules/use-standard-error.ts#L17">@azure-tools/typespec-azure-resource-manager/use-standard-error</a></td>
+<td><a href="https://github.com/Azure/typespec-azure/pull/6178" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6178/hovercard">6178</a></td>
+<td>2026-11-26</td>
+<td>-</td>
+<td>Doing</td>
+<td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L77">No</a></td>
+<td>-</td>
+</tr>
+<tr>
+<td>119</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-with-original-url-as-final-state.md">LroWithOriginalUriAsFinalState</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>120</td>
+<td>XmsClientName</td>
+<td><a href="https://gist.github.com/msyyc/6b26c920ce2ba3b94313831d375fd2f1#m1-redundant-client-name-override-three-checks-one-predicate">M1 - Redundant client name</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>121</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-parameter-location.md">XmsParameterLocation</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>122</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/security-definitions-structure.md">SecurityDefinitionsStructure</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>123</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/resource-has-x-ms-resource-enabled.md">ResourceHasXMsResourceEnabled</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>To do</td>
+<td>null</td>
+<td>-</td>
+</tr>
+<tr>
+<td>124</td>
+<td><a href="https://github.com/Azure/azure-openapi-validator/blob/main/docs/rpaas-resource-provisioning-state.md">Rpaas_ResourceProvisioningState</a></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Need investigation</td>
+<td>null</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { calculateSummary, readTable } from "../summary.mjs";
@@ -6,6 +7,13 @@ import { calculateSummary, readTable } from "../summary.mjs";
 const pr = "https://github.com/Azure/typespec-azure/pull/123";
 const row = (changes = {}) => ({
   valid: "Yes", enabled: "No", status: "Done", merged: "-", prs: [], ...changes,
+});
+
+test("browser script URL changes with the summary code to invalidate cached modules", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const source = await readFile(new URL("../summary.mjs", import.meta.url), "utf8");
+  const version = createHash("sha256").update(source.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
+  assert.ok(html.includes(`src="summary.mjs?v=${version}"`));
 });
 
 test("counts reviews per rule, including shared PRs, and excludes non-merged work", () => {

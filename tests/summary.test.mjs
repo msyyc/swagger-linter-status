@@ -86,8 +86,8 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 124, "valid-rules": 121, "enabled-rules": 62,
-    "merged-not-enabled": 31, "review-prs": 12, "not-started": 16,
+    "total-rules": 125, "valid-rules": 122, "enabled-rules": 62,
+    "merged-not-enabled": 31, "review-prs": 13, "not-started": 16,
   });
   const summary = calculateSummary(readTable(parsed));
   assert.equal(
@@ -108,7 +108,7 @@ test("published table produces the agreed summaries", async () => {
   try {
     await import("../summary.mjs?browser-test");
     assert.equal(outputs["enabled-rules"].textContent, "62");
-    assert.equal(outputs["review-prs"].textContent, "12");
+    assert.equal(outputs["review-prs"].textContent, "13");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );
@@ -122,7 +122,7 @@ test("published table produces the agreed summaries", async () => {
       (row) => row.cells[statusIndex].textContent === "Doing",
     ).cells[statusIndex].textContent = "Done";
     onChange();
-    assert.equal(outputs["review-prs"].textContent, "11");
+    assert.equal(outputs["review-prs"].textContent, "12");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;

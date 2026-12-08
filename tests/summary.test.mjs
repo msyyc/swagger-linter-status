@@ -86,8 +86,8 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 122, "enabled-rules": 62,
-    "merged-not-enabled": 31, "review-prs": 13, "not-started": 16,
+    "total-rules": 125, "valid-rules": 122, "enabled-rules": 64,
+    "merged-not-enabled": 42, "review-prs": 6, "not-started": 10,
   });
   const summary = calculateSummary(readTable(parsed));
   assert.equal(
@@ -107,14 +107,14 @@ test("published table produces the agreed summaries", async () => {
   };
   try {
     await import("../summary.mjs?browser-test");
-    assert.equal(outputs["enabled-rules"].textContent, "62");
-    assert.equal(outputs["review-prs"].textContent, "13");
+    assert.equal(outputs["enabled-rules"].textContent, "64");
+    assert.equal(outputs["review-prs"].textContent, "6");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "61");
+    assert.equal(outputs["enabled-rules"].textContent, "63");
     const statusIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Status",
     );
@@ -122,7 +122,7 @@ test("published table produces the agreed summaries", async () => {
       (row) => row.cells[statusIndex].textContent === "Doing",
     ).cells[statusIndex].textContent = "Done";
     onChange();
-    assert.equal(outputs["review-prs"].textContent, "12");
+    assert.equal(outputs["review-prs"].textContent, "5");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;

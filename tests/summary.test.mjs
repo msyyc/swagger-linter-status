@@ -86,9 +86,46 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 122, "enabled-rules": 64,
-    "merged-not-enabled": 42, "review-prs": 6, "not-started": 10,
+    "total-rules": 125, "valid-rules": 120, "enabled-rules": 70,
+    "merged-not-enabled": 49, "review-prs": 0, "not-started": 1,
   });
+  const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
+  const cell = (row, name) => row.cells[headers.indexOf(name)];
+  const rules = new Map(parsed.tBodies[0].rows.map(
+    (row) => [cell(row, "swagger linter").textContent, row],
+  ));
+  const statuses = ["Done", "Doing", "Not started", "-"];
+  let previousStatus = 0;
+  parsed.tBodies[0].rows.forEach((row, index) => {
+    assert.equal(cell(row, "id").textContent, String(index + 1));
+    const status = statuses.indexOf(cell(row, "Status").textContent);
+    assert.ok(status >= previousStatus, "rows remain grouped by completion status");
+    previousStatus = status;
+  });
+  for (const name of [
+    "GetCollectionResponseSchema", "MutabilityWithReadOnly", "SecurityDefinitionsStructure",
+    "XmsEnumValidation", "UniqueXmsEnumName", "LroWithOriginalUriAsFinalState",
+  ]) {
+    const rule = rules.get(name);
+    assert.equal(cell(rule, "Status").textContent, "Done");
+    assert.equal(cell(rule, "Enabled in Spec repo").textContent, "Yes");
+    assert.equal(cell(rule, "tsp linter PR").textContent, "-");
+    assert.equal(cell(rule, "PR created time").textContent, "-");
+    assert.equal(cell(rule, "PR merged time").textContent, "-");
+  }
+  for (const name of [
+    "XmsPathsMustOverloadPaths", "XmsParameterLocation", "ResourceHasXMsResourceEnabled",
+    "Rpaas_ResourceProvisioningState", "GuidUsage",
+  ]) {
+    assert.equal(cell(rules.get(name), "Is valid error rule").textContent, "No");
+    assert.equal(cell(rules.get(name), "Status").textContent, "-");
+    assert.equal(cell(rules.get(name), "Enabled in Spec repo").textContent, "No");
+  }
+  const deferred = rules.get("XmsClientName");
+  assert.equal(cell(deferred, "Is valid error rule").textContent, "Yes");
+  assert.equal(cell(deferred, "Status").textContent, "Not started");
+  assert.equal(cell(deferred, "Enabled in Spec repo").textContent, "No");
+  assert.match(cell(deferred, "notes").textContent, /Deferred outside Phase 1/);
   const summary = calculateSummary(readTable(parsed));
   assert.equal(
     summary["valid-rules"],
@@ -107,22 +144,33 @@ test("published table produces the agreed summaries", async () => {
   };
   try {
     await import("../summary.mjs?browser-test");
-    assert.equal(outputs["enabled-rules"].textContent, "64");
-    assert.equal(outputs["review-prs"].textContent, "6");
+    assert.equal(outputs["enabled-rules"].textContent, "70");
+    assert.equal(outputs["review-prs"].textContent, "0");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "63");
+    assert.equal(outputs["enabled-rules"].textContent, "69");
     const statusIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Status",
     );
-    parsed.tBodies[0].rows.find(
-      (row) => row.cells[statusIndex].textContent === "Doing",
-    ).cells[statusIndex].textContent = "Done";
+    deferred.cells[statusIndex].textContent = "Done";
+    deferred.cells[enabledIndex].textContent = "Yes";
     onChange();
-    assert.equal(outputs["review-prs"].textContent, "5");
+    assert.equal(outputs["enabled-rules"].textContent, "70");
+    assert.equal(outputs["not-started"].textContent, "0");
+    const mergedRule = rules.get("NestedResourcesMustHaveListOperation");
+    mergedRule.cells[statusIndex].textContent = "Doing";
+    cell(mergedRule, "PR merged time").textContent = "-";
+    onChange();
+    assert.equal(outputs["review-prs"].textContent, "1");
+    assert.equal(outputs["merged-not-enabled"].textContent, "48");
+    mergedRule.cells[statusIndex].textContent = "Done";
+    cell(mergedRule, "PR merged time").textContent = "2026-12-11";
+    onChange();
+    assert.equal(outputs["review-prs"].textContent, "0");
+    assert.equal(outputs["merged-not-enabled"].textContent, "49");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;

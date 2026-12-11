@@ -43,6 +43,10 @@
       th:nth-child(8), td:nth-child(8),
       th:nth-child(9), td:nth-child(9) { width: 7%; }
       th:nth-child(10), td:nth-child(10) { width: 16%; }
+      .rule-notes summary { cursor: pointer; color: #0969da; }
+      .rule-notes summary:hover { text-decoration: underline; }
+      .rule-notes summary:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+      .rule-notes[open] summary { margin-bottom: 6px; }
       a { color: #0969da; text-decoration: none; }
       a:hover { text-decoration: underline; }
       code { padding: 2px 4px; background: #afb8c133; border-radius: 4px; }
@@ -54,7 +58,7 @@
         th { background: #161b22; }
         tbody tr:nth-child(even) { background: #161b22; }
         tbody tr:hover { background: #172b45; }
-        a { color: #79c0ff; }
+        a, .rule-notes summary { color: #79c0ff; }
       }
     </style>
   </head>
@@ -731,7 +735,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
-<td>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied.</details></td>
 </tr>
 <tr>
 <td>55</td>
@@ -743,7 +747,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
-<td>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied. PR 6044 proposes retiring list-operation-missing-pageable.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied. PR 6044 proposes retiring list-operation-missing-pageable.</details></td>
 </tr>
 <tr>
 <td>56</td>
@@ -791,7 +795,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
-<td>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Follow-up consolidation: <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); original completion retained; coverage/completion of the follow-up not implied.</details></td>
 </tr>
 <tr>
 <td>60</td>
@@ -995,7 +999,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L95">No</a></td>
-<td>Migration tracked in <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); shared with three previously completed migrations. Coverage/completion not implied.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Migration tracked in <a href="https://github.com/Azure/typespec-azure/pull/6044" data-hovercard-type="pull_request" data-hovercard-url="/Azure/typespec-azure/pull/6044/hovercard">#6044</a> (list-response-envelope); shared with three previously completed migrations. Coverage/completion not implied.</details></td>
 </tr>
 <tr>
 <td>77</td>
@@ -1055,7 +1059,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L73">Yes</a></td>
-<td>Reuse the existing rule for synchronous 200/204 responses; it checks registered ARM lifecycle DELETE operations, while Swagger checks all DELETE response maps under <code>paths</code>. <a href="https://github.com/Azure/typespec-azure/issues/5984#issuecomment-6739542355">Coverage and scope</a>. <a href="https://github.com/Azure/typespec-azure/issues/5984#issuecomment-7183131793">Already enabled; no additional work</a>.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Reuse the existing rule for synchronous 200/204 responses; it checks registered ARM lifecycle DELETE operations, while Swagger checks all DELETE response maps under <code>paths</code>. <a href="https://github.com/Azure/typespec-azure/issues/5984#issuecomment-6739542355">Coverage and scope</a>. <a href="https://github.com/Azure/typespec-azure/issues/5984#issuecomment-7183131793">Already enabled; no additional work</a>.</details></td>
 </tr>
 <tr>
 <td>82</td>
@@ -1367,7 +1371,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/1baa535340e9e34f44b85f33fbe13ab464857c5a/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L90">Yes</a></td>
-<td>Already covered; no additional implementation needed. <a href="https://github.com/Azure/typespec-azure/issues/6296#issuecomment-7575448278">Coverage agreement</a>; <a href="https://github.com/Azure/typespec-azure/issues/6036">migration context</a>. Historical PRs <a href="https://github.com/Azure/typespec-azure/pull/5934">5934</a> and <a href="https://github.com/Azure/typespec-azure/pull/6255">6255</a> closed unmerged. Disposition confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Already covered; no additional implementation needed. <a href="https://github.com/Azure/typespec-azure/issues/6296#issuecomment-7575448278">Coverage agreement</a>; <a href="https://github.com/Azure/typespec-azure/issues/6036">migration context</a>. Historical PRs <a href="https://github.com/Azure/typespec-azure/pull/5934">5934</a> and <a href="https://github.com/Azure/typespec-azure/pull/6255">6255</a> closed unmerged. Disposition confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>108</td>
@@ -1439,7 +1443,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>Native visibility avoids conflicting readOnly/x-ms-mutability settings; raw extensions are outside this conclusion. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Native visibility avoids conflicting readOnly/x-ms-mutability settings; raw extensions are outside this conclusion. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>114</td>
@@ -1475,7 +1479,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts#L20-L21">Yes</a></td>
-<td>Native extensibility checks, not identical Swagger metadata validation. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Native extensibility checks, not identical Swagger metadata validation. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>117</td>
@@ -1487,7 +1491,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-client-generator-core/src/validate.ts#L9-L17">Yes</a></td>
-<td>Automatic SDK-name collision library diagnostic when TCGC is imported in the client/SDK compilation path, not a registered lint or universal ARM check. <a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-client-generator-core/src/validations/types.ts#L252-L256">Native validation</a>; Swagger casing/scope/repeated-definition semantics differ. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Automatic SDK-name collision library diagnostic when TCGC is imported in the client/SDK compilation path, not a registered lint or universal ARM check. <a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-client-generator-core/src/validations/types.ts#L252-L256">Native validation</a>; Swagger casing/scope/repeated-definition semantics differ. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>118</td>
@@ -1499,7 +1503,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td><a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-autorest/src/openapi.ts#L639">Yes</a></td>
-<td>Automatic library diagnostic during AutoRest LRO metadata processing, not a registered lint. Checks only explicit original-uri selection without a same-path GET; does not flag the naturally computed default. <a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-azure-core/src/lro-helpers.ts#L478-L492">Native diagnostic</a>; <a href="https://github.com/Azure/typespec-azure/issues/6207">agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Automatic library diagnostic during AutoRest LRO metadata processing, not a registered lint. Checks only explicit original-uri selection without a same-path GET; does not flag the naturally computed default. <a href="https://github.com/Azure/typespec-azure/blob/9f3187901c0ef5015eb0d8eb4b0151166cd79135/packages/typespec-azure-core/src/lro-helpers.ts#L478-L492">Native diagnostic</a>; <a href="https://github.com/Azure/typespec-azure/issues/6207">agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>119</td>
@@ -1511,7 +1515,7 @@
 <td>Done</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>ARM supplies native authentication defaults; explicit custom authentication remains allowed. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>ARM supplies native authentication defaults; explicit custom authentication remains allowed. <a href="https://github.com/Azure/typespec-azure/issues/6207">Agreement</a>. Disposition confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>120</td>
@@ -1520,10 +1524,10 @@
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>Not started</td>
-<td>Yes</td>
+<td>-</td>
 <td>No</td>
-<td>Deferred outside Phase 1: AutoRest already omits redundant x-ms-client-name, yielding zero Swagger violations on emitted OpenAPI v2. Broader scoped-decorator validation is deferred; no-unnecessary-client-name was not implemented or merged. <a href="https://github.com/Azure/typespec-azure/pull/6261#issuecomment-7607871708">Phase 1 decision and closed-unmerged PR</a>. Disposition confirmed 2026-12-11, not a PR event. Does not apply to XmsClientNameProperty or XmsClientNameParameter.</td>
+<td>No</td>
+<td><details class="rule-notes"><summary>Notes</summary>Deferred outside Phase 1: AutoRest already omits redundant x-ms-client-name, yielding zero Swagger violations on emitted OpenAPI v2. Broader scoped-decorator validation is deferred; no-unnecessary-client-name was not implemented or merged. <a href="https://github.com/Azure/typespec-azure/pull/6261#issuecomment-7607871708">Phase 1 decision and closed-unmerged PR</a>. Disposition confirmed 2026-12-11, not a PR event. Does not apply to XmsClientNameProperty or XmsClientNameParameter.</details></td>
 </tr>
 <tr>
 <td>121</td>
@@ -1535,7 +1539,7 @@
 <td>-</td>
 <td>No</td>
 <td>No</td>
-<td>Not a valid error rule; no equivalent native paths/x-ms-paths distinction. <a href="https://github.com/Azure/typespec-azure/issues/6207">Disposition</a> confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Not a valid error rule; no equivalent native paths/x-ms-paths distinction. <a href="https://github.com/Azure/typespec-azure/issues/6207">Disposition</a> confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>122</td>
@@ -1547,7 +1551,7 @@
 <td>-</td>
 <td>No</td>
 <td>No</td>
-<td>Not a valid error rule; no equivalent native global-parameter placement requirement. <a href="https://github.com/Azure/typespec-azure/issues/6207">Disposition</a> confirmed 2026-12-11, not a PR event.</td>
+<td><details class="rule-notes"><summary>Notes</summary>Not a valid error rule; no equivalent native global-parameter placement requirement. <a href="https://github.com/Azure/typespec-azure/issues/6207">Disposition</a> confirmed 2026-12-11, not a PR event.</details></td>
 </tr>
 <tr>
 <td>123</td>

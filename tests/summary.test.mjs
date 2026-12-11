@@ -67,6 +67,36 @@ test("counts enabled rules only after completion, not while their PR is in revie
   assert.equal(calculateSummary(rows)["enabled-rules"], 2);
 });
 
+test("long notes use closed native disclosures only in the notes column", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const rows = html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g);
+  let longNotes = 0;
+  let shortNotes = 0;
+  for (const [, markup] of rows) {
+    const cells = Array.from(markup.matchAll(/<td>([\s\S]*?)<\/td>/g), ([, content]) => content);
+    assert.ok(cells.slice(0, 9).every((content) => !content.includes("<details")));
+    const note = cells[9].replace(/<summary>[\s\S]*?<\/summary>/g, "");
+    const text = note.replace(/<[^>]*>/g, "").trim();
+    if (text.length > 120) {
+      longNotes++;
+      assert.match(cells[9], /^<details class="rule-notes"><summary>Notes<\/summary>[\s\S]+<\/details>$/);
+    } else {
+      shortNotes++;
+      assert.doesNotMatch(cells[9], /<details|<summary/);
+    }
+  }
+  assert.ok(longNotes > 0);
+  assert.ok(shortNotes > 0);
+});
+
+test("excluded XmsClientName retains its full context and closure link inside the disclosure", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const markup = Array.from(html.matchAll(/<tr>([\s\S]*?)<\/tr>/g), ([, content]) => content)
+    .find((content) => content.includes("<td>XmsClientName</td>"));
+  const notes = Array.from(markup.matchAll(/<td>([\s\S]*?)<\/td>/g), ([, content]) => content)[9];
+  assert.equal(notes, '<details class="rule-notes"><summary>Notes</summary>Deferred outside Phase 1: AutoRest already omits redundant x-ms-client-name, yielding zero Swagger violations on emitted OpenAPI v2. Broader scoped-decorator validation is deferred; no-unnecessary-client-name was not implemented or merged. <a href="https://github.com/Azure/typespec-azure/pull/6261#issuecomment-7607871708">Phase 1 decision and closed-unmerged PR</a>. Disposition confirmed 2026-12-11, not a PR event. Does not apply to XmsClientNameProperty or XmsClientNameParameter.</details>');
+});
+
 test("published table produces the agreed summaries", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const text = (value) => value.replace(/<[^>]*>/g, "").trim();
@@ -86,8 +116,8 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 120, "enabled-rules": 70,
-    "merged-not-enabled": 49, "review-prs": 0, "not-started": 1,
+    "total-rules": 125, "valid-rules": 119, "enabled-rules": 70,
+    "merged-not-enabled": 49, "review-prs": 0, "not-started": 0,
   });
   const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
   const cell = (row, name) => row.cells[headers.indexOf(name)];
@@ -115,17 +145,12 @@ test("published table produces the agreed summaries", async () => {
   }
   for (const name of [
     "XmsPathsMustOverloadPaths", "XmsParameterLocation", "ResourceHasXMsResourceEnabled",
-    "Rpaas_ResourceProvisioningState", "GuidUsage",
+    "Rpaas_ResourceProvisioningState", "GuidUsage", "XmsClientName",
   ]) {
     assert.equal(cell(rules.get(name), "Is valid error rule").textContent, "No");
     assert.equal(cell(rules.get(name), "Status").textContent, "-");
     assert.equal(cell(rules.get(name), "Enabled in Spec repo").textContent, "No");
   }
-  const deferred = rules.get("XmsClientName");
-  assert.equal(cell(deferred, "Is valid error rule").textContent, "Yes");
-  assert.equal(cell(deferred, "Status").textContent, "Not started");
-  assert.equal(cell(deferred, "Enabled in Spec repo").textContent, "No");
-  assert.match(cell(deferred, "notes").textContent, /Deferred outside Phase 1/);
   const summary = calculateSummary(readTable(parsed));
   assert.equal(
     summary["valid-rules"],
@@ -155,8 +180,11 @@ test("published table produces the agreed summaries", async () => {
     const statusIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Status",
     );
-    deferred.cells[statusIndex].textContent = "Done";
-    deferred.cells[enabledIndex].textContent = "Yes";
+    parsed.tBodies[0].rows[0].cells[statusIndex].textContent = "Not started";
+    onChange();
+    assert.equal(outputs["not-started"].textContent, "1");
+    parsed.tBodies[0].rows[0].cells[statusIndex].textContent = "Done";
+    parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "Yes";
     onChange();
     assert.equal(outputs["enabled-rules"].textContent, "70");
     assert.equal(outputs["not-started"].textContent, "0");

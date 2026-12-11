@@ -116,14 +116,38 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 119, "enabled-rules": 70,
-    "merged-not-enabled": 49, "review-prs": 0, "not-started": 0,
+    "total-rules": 125, "valid-rules": 119, "enabled-rules": 82,
+    "merged-not-enabled": 37, "review-prs": 0, "not-started": 0,
   });
   const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
   const cell = (row, name) => row.cells[headers.indexOf(name)];
   const rules = new Map(parsed.tBodies[0].rows.map(
     (row) => [cell(row, "swagger linter").textContent, row],
   ));
+  const specsSource = "https://github.com/Azure/azure-rest-api-specs/blob/0a529d39ddd91cbabebb26a762ee7798d26ab076";
+  for (const [name, native, line] of [
+    ["ParametersInPointGet", "no-query-in-point-op", 31],
+    ["EvenSegmentedPathForPutOperation", "use-resource-path-for-put", 28],
+    ["PostResponseCodes", "no-empty-post-response", 26],
+    ["PathContainsResourceGroup", "use-scope-path-standard-name", 22],
+    ["PathContainsSubscriptionId", "use-scope-path-standard-name", 22],
+    ["LroExtension", "lro-missing-polling-metadata", 33],
+    ["XMSLongRunningOperationProperty", "lro-missing-polling-metadata", 33],
+    ["RepeatedPathInfo", "no-repeated-path-info", 24],
+    ["PageableRequires200Response", "list-operation-missing-200-response", 25],
+    ["DefaultInEnum", "use-known-enum-default", 27],
+    ["DeleteMustNotHaveRequestBody", "no-request-body", 23],
+    ["GetMustNotHaveRequestBody", "no-request-body", 23],
+  ]) {
+    const rule = rules.get(name);
+    assert.equal(cell(rule, "Enabled in Spec repo").textContent, "Yes", name);
+    assert.ok(cell(rule, "tsp lib").textContent.endsWith(`/${native}`), name);
+    assert.deepEqual(cell(rule, "Enabled in Spec repo").querySelectorAll().map((link) => link.href),
+      [`${specsSource}/eng/typespec-rulesets/index.ts#L${line}`], name);
+    assert.ok(cell(rule, "notes").textContent.includes("0.74.0"), name);
+    assert.deepEqual(cell(rule, "notes").querySelectorAll().map((link) => link.href),
+      [`${specsSource}/pnpm-workspace.yaml#L48-L58`], name);
+  }
   const statuses = ["Done", "Doing", "Not started", "-"];
   let previousStatus = 0;
   parsed.tBodies[0].rows.forEach((row, index) => {
@@ -169,14 +193,14 @@ test("published table produces the agreed summaries", async () => {
   };
   try {
     await import("../summary.mjs?browser-test");
-    assert.equal(outputs["enabled-rules"].textContent, "70");
+    assert.equal(outputs["enabled-rules"].textContent, "82");
     assert.equal(outputs["review-prs"].textContent, "0");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "69");
+    assert.equal(outputs["enabled-rules"].textContent, "81");
     const statusIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Status",
     );
@@ -186,19 +210,19 @@ test("published table produces the agreed summaries", async () => {
     parsed.tBodies[0].rows[0].cells[statusIndex].textContent = "Done";
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "Yes";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "70");
+    assert.equal(outputs["enabled-rules"].textContent, "82");
     assert.equal(outputs["not-started"].textContent, "0");
     const mergedRule = rules.get("NestedResourcesMustHaveListOperation");
     mergedRule.cells[statusIndex].textContent = "Doing";
     cell(mergedRule, "PR merged time").textContent = "-";
     onChange();
     assert.equal(outputs["review-prs"].textContent, "1");
-    assert.equal(outputs["merged-not-enabled"].textContent, "48");
+    assert.equal(outputs["merged-not-enabled"].textContent, "36");
     mergedRule.cells[statusIndex].textContent = "Done";
     cell(mergedRule, "PR merged time").textContent = "2026-12-11";
     onChange();
     assert.equal(outputs["review-prs"].textContent, "0");
-    assert.equal(outputs["merged-not-enabled"].textContent, "49");
+    assert.equal(outputs["merged-not-enabled"].textContent, "37");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;

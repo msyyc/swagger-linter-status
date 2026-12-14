@@ -62,6 +62,141 @@
         tbody tr:hover { background: #172b45; }
         a, .rule-notes summary { color: #79c0ff; }
       }
+      .view-tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 14px;
+        border-bottom: 1px solid #d1d9e0;
+        padding-bottom: 10px;
+      }
+      .view-tab {
+        appearance: none;
+        border: 1px solid #d1d9e0;
+        background: #f6f8fa;
+        color: inherit;
+        padding: 7px 14px;
+        border-radius: 6px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .view-tab:hover { background: #eaf3ff; border-color: #0969da; }
+      .view-tab[aria-selected="true"] { background: #0969da; color: #ffffff; border-color: #0969da; }
+      .hidden { display: none !important; }
+      .mapping-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+        padding: 12px;
+        border: 1px solid #d1d9e0;
+        border-radius: 8px;
+        background: #f6f8fa;
+      }
+      .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+      .pill {
+        appearance: none;
+        border: 1px solid #d1d9e0;
+        background: #ffffff;
+        color: inherit;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font: 13px/1.2 inherit;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pill:hover { border-color: #0969da; }
+      .pill.active { background: #0969da; color: #ffffff; border-color: #0969da; }
+      .pill .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+      .pill .cnt { font-weight: 500; opacity: 0.8; font-size: 12px; }
+      .toolbar-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; align-items: center; }
+      .toolbar-controls input, .toolbar-controls select {
+        padding: 6px 10px;
+        border: 1px solid #d1d9e0;
+        border-radius: 6px;
+        background: #ffffff;
+        color: inherit;
+        font: 13px/1.3 inherit;
+      }
+      .toolbar-controls input { min-width: 240px; }
+      .mapping-layout { display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-items: start; }
+      @media (max-width: 1260px) { .mapping-layout { grid-template-columns: 1fr; } }
+      .graph-panel { border: 1px solid #d1d9e0; border-radius: 8px; background: #ffffff; overflow: hidden; }
+      .graph-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 10px 16px;
+        background: #f0f3f6;
+        border-bottom: 1px solid #d1d9e0;
+        font-weight: 600;
+        font-size: 13px;
+        gap: 12px;
+      }
+      .graph-header .mid-col { text-align: center; }
+      .graph-header .right-col { text-align: right; }
+      .graph-scroll { overflow: auto; max-height: 74dvh; position: relative; }
+      svg#mapping-svg { display: block; width: 100%; min-width: 1120px; user-select: none; }
+      .edge { fill: none; stroke-width: 2; stroke-opacity: 0.45; transition: stroke-opacity 0.12s, stroke-width 0.12s; cursor: pointer; }
+      .edge.edge-mig { stroke-dasharray: 5 3; stroke-opacity: 0.55; }
+      .edge.dimmed { stroke-opacity: 0.06; }
+      .edge.highlighted { stroke-opacity: 0.95; stroke-width: 3; }
+      .node-group { cursor: pointer; transition: opacity 0.12s; }
+      .node-group.dimmed { opacity: 0.16; }
+      .node-rect { rx: 6; ry: 6; stroke-width: 1.25; fill: #ffffff; stroke: #d1d9e0; }
+      .node-group:hover .node-rect, .node-group.highlighted .node-rect { stroke-width: 2; fill: #f0f7ff; }
+      .node-group.pinned .node-rect { stroke-width: 2.5; fill: #ddf4ff; }
+      .node-label { font-size: 12px; fill: #1f2328; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .node-sub { font-size: 10.5px; fill: #57606a; }
+      .node-badge-bg { rx: 4; ry: 4; }
+      .node-badge-text { font-size: 10px; font-weight: 700; fill: #ffffff; }
+      .cluster-divider { stroke: #d1d9e0; stroke-dasharray: 4 4; stroke-width: 1; }
+      .inspector {
+        border: 1px solid #d1d9e0;
+        border-radius: 8px;
+        padding: 14px;
+        background: #f6f8fa;
+        position: sticky;
+        top: 12px;
+        max-height: 78dvh;
+        overflow: auto;
+      }
+      .inspector h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .inspector .hint { color: #57606a; font-size: 13px; margin: 0 0 10px; }
+      .inspector-card { background: #ffffff; border: 1px solid #d1d9e0; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+      .inspector-card .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; font-size: 12px; }
+      .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #ffffff; }
+      .tag-neutral { background: #eaeef2; color: #1f2328; }
+      .inspector-list { list-style: none; padding: 0; margin: 6px 0 0; }
+      .inspector-list li { padding: 5px 0; border-top: 1px solid #eaeef2; font-size: 13px; overflow-wrap: anywhere; }
+      .inspector-list li:first-child { border-top: none; }
+      .clear-btn { appearance: none; border: 1px solid #d1d9e0; background: #ffffff; color: inherit; border-radius: 5px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+      .clear-btn:hover { border-color: #0969da; color: #0969da; }
+      .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; font-size: 12px; }
+      .legend-item { display: flex; align-items: center; gap: 6px; }
+      .empty-state { padding: 40px 20px; text-align: center; color: #57606a; }
+      @media (prefers-color-scheme: dark) {
+        .view-tabs, .mapping-toolbar, .graph-panel, .graph-header, .inspector, .inspector-card, .pill, .toolbar-controls input, .toolbar-controls select, .clear-btn { border-color: #3d444d; }
+        .view-tab { background: #161b22; border-color: #3d444d; }
+        .view-tab:hover { background: #172b45; border-color: #58a6ff; }
+        .view-tab[aria-selected="true"] { background: #1f6feb; border-color: #1f6feb; }
+        .mapping-toolbar, .inspector { background: #161b22; }
+        .pill, .toolbar-controls input, .toolbar-controls select, .graph-panel, .inspector-card, .clear-btn { background: #0d1117; }
+        .pill.active { background: #1f6feb; border-color: #1f6feb; }
+        .graph-header { background: #161b22; }
+        .inspector .hint, .node-sub, .empty-state { color: #8b949e; }
+        .node-rect { fill: #0d1117; stroke: #3d444d; }
+        .node-group:hover .node-rect, .node-group.highlighted .node-rect { fill: #172b45; }
+        .node-group.pinned .node-rect { fill: #1b365d; }
+        .node-label { fill: #e6edf3; }
+        .cluster-divider { stroke: #30363d; }
+        .tag-neutral { background: #21262d; color: #e6edf3; }
+        .inspector-list li { border-top-color: #21262d; }
+      }
     </style>
   </head>
   <body>
@@ -74,7 +209,48 @@
         <div><dt>PRs in review</dt><dd id="review-prs">-</dd></div>
         <div><dt>Rules not started</dt><dd id="not-started">-</dd></div>
       </dl>
-      <div class="table-container" role="region" aria-label="Swagger linter status table" tabindex="0">
+      <div class="view-tabs" role="tablist" aria-label="Dashboard views">
+        <button class="view-tab" id="tab-table" role="tab" aria-selected="true" aria-controls="panel-table">Status Table</button>
+        <button class="view-tab" id="tab-mapping" role="tab" aria-selected="false" aria-controls="panel-mapping">Mapping Graph</button>
+      </div>
+      <section id="panel-mapping" class="hidden" role="tabpanel" aria-labelledby="tab-mapping">
+        <div class="mapping-toolbar">
+          <div class="pill-group" id="cardinality-pills" role="group" aria-label="Filter by mapping cardinality"></div>
+          <div class="toolbar-controls">
+            <input type="search" id="mapping-search" placeholder="Search Swagger, TSP rule, or migration.md..." aria-label="Search rules">
+            <select id="package-filter" aria-label="Filter by TypeSpec package">
+              <option value="all">All TSP packages</option>
+            </select>
+            <select id="status-filter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="enabled">Done &amp; Enabled</option>
+              <option value="merged">Merged (not enabled)</option>
+              <option value="doing">In Review (Doing)</option>
+              <option value="not-started">Not started</option>
+              <option value="invalid">Invalid error rule</option>
+            </select>
+          </div>
+        </div>
+        <div class="mapping-layout">
+          <div class="graph-panel">
+            <div class="graph-header">
+              <div id="left-col-title">Swagger Linter Rules</div>
+              <div class="mid-col" id="mid-col-title">TypeSpec Library Rules</div>
+              <div class="right-col" id="right-col-title">Migration Reports (migration.md)</div>
+            </div>
+            <div class="graph-scroll" id="graph-scroll">
+              <svg id="mapping-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div id="graph-empty" class="empty-state hidden">No rules match the current filter.</div>
+            </div>
+          </div>
+          <aside class="inspector" id="inspector" aria-live="polite">
+            <h3>Rule Inspector</h3>
+            <p class="hint">Hover any rule, migration.md, or link to highlight its connected cluster. Click to pin details here.</p>
+            <div id="inspector-body"></div>
+          </aside>
+        </div>
+      </section>
+      <div id="panel-table" class="table-container" role="tabpanel" aria-labelledby="tab-table" aria-label="Swagger linter status table" tabindex="0">
         <markdown-accessiblity-table><table id="rules" role="table">
 <thead>
 <tr>
@@ -1848,5 +2024,6 @@
       </div>
     </main>
     <script type="module" src="summary.mjs?v=2c6557d44321"></script>
+    <script type="module" src="mapping.mjs?v=5b27abf7fe84"></script>
   </body>
 </html>

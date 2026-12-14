@@ -17,6 +17,30 @@
       .summary > div { padding: 12px 16px; border: 1px solid #d1d9e0; border-radius: 6px; }
       .summary dt { font-weight: 600; }
       .summary dd { margin: 4px 0 0; font-size: 28px; font-weight: 600; }
+      .summary-subcards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .summary-subcard {
+        padding: 6px 8px;
+        border: 1px solid #d1d9e0;
+        border-radius: 6px;
+        background: #f6f8fa;
+      }
+      .summary-subcard-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #57606a;
+      }
+      .summary-subcard-value {
+        display: block;
+        margin-top: 2px;
+        font-size: 18px;
+        font-weight: 600;
+      }
       .table-container { overflow: auto; max-height: 75dvh; }
       .table-container:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
       table { width: 100%; min-width: 1480px; border-collapse: separate; border-spacing: 0; }
@@ -55,6 +79,8 @@
       @media (prefers-color-scheme: dark) {
         body { color: #e6edf3; background: #0d1117; }
         .summary > div { border-color: #3d444d; }
+        .summary-subcard { border-color: #3d444d; background: #161b22; }
+        .summary-subcard-label { color: #8b949e; }
         th, td { border-color: #3d444d; }
         th:first-child, td:first-child { border-left-color: #3d444d; }
         th { background: #161b22; }
@@ -206,7 +232,20 @@
         <div><dt>Total valid error rules</dt><dd id="valid-rules">-</dd></div>
         <div><dt>Completed and enabled rules</dt><dd id="enabled-rules">-</dd></div>
         <div><dt>PR merged but rule not enabled</dt><dd id="merged-not-enabled">-</dd></div>
-        <div><dt>Coverage report missing</dt><dd id="coverage-missing">-</dd></div>
+        <div>
+          <dt>Coverage report missing</dt>
+          <dd id="coverage-missing">-</dd>
+          <div class="summary-subcards" aria-label="Coverage report missing breakdown">
+            <div class="summary-subcard">
+              <span class="summary-subcard-label">Resource-related rules</span>
+              <span class="summary-subcard-value" id="coverage-missing-resource">-</span>
+            </div>
+            <div class="summary-subcard">
+              <span class="summary-subcard-label">Non-resource-related rules</span>
+              <span class="summary-subcard-value" id="coverage-missing-non-resource">-</span>
+            </div>
+          </div>
+        </div>
       </dl>
       <div class="view-tabs" role="tablist" aria-label="Dashboard views">
         <button class="view-tab" id="tab-table" role="tab" aria-selected="true" aria-controls="panel-table">Status Table</button>
@@ -2022,7 +2061,7 @@
 </table></markdown-accessiblity-table>
       </div>
     </main>
-    <script type="module" src="summary.mjs?v=7a126a2dc083"></script>
+    <script type="module" src="summary.mjs?v=25552763efbe"></script>
     <script type="module" src="mapping.mjs?v=5b27abf7fe84"></script>
   </body>
 </html>

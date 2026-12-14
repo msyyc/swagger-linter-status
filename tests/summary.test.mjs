@@ -6,7 +6,7 @@ import { calculateSummary, readTable } from "../summary.mjs";
 
 const pr = "https://github.com/Azure/typespec-azure/pull/123";
 const row = (changes = {}) => ({
-  valid: "Yes", enabled: "No", status: "Done", merged: "-", coverage: "-", prs: [], ...changes,
+  valid: "Yes", enabled: "No", status: "Done", merged: "-", resourceRelated: "-", coverage: "-", prs: [], ...changes,
 });
 
 test("browser script URL changes with the summary code to invalidate cached modules", async () => {
@@ -18,25 +18,28 @@ test("browser script URL changes with the summary code to invalidate cached modu
 
 test("counts valid, enabled, merged-not-enabled, and missing coverage reports", () => {
   const rows = [
-    row({ enabled: "Yes", coverage: "No" }),
-    row({ prs: [pr], merged: "2026-12-03", coverage: "migration.md" }),
-    row({ prs: [pr], merged: "2026-12-03", coverage: "no" }),
+    row({ enabled: "Yes", resourceRelated: "Yes", coverage: "No" }),
+    row({ prs: [pr], merged: "2026-12-03", resourceRelated: "Yes", coverage: "migration.md" }),
+    row({ prs: [pr], merged: "2026-12-03", resourceRelated: "No", coverage: "no" }),
     row({ prs: [pr, pr.replace("/123", "/456")], status: "Doing" }),
     row({ prs: [pr], status: "Doing" }),
     row({ status: "Doing" }),
-    row({ status: "Not started", coverage: "No" }),
+    row({ status: "Not started", resourceRelated: "-", coverage: "No" }),
     row({ valid: "No", status: "-" }),
     row({ merged: "2026-12-03" }),
   ];
   assert.deepEqual(calculateSummary(rows), {
     "total-rules": 9, "valid-rules": 8, "enabled-rules": 1,
     "merged-not-enabled": 2, "coverage-missing": 3,
+    "coverage-missing-resource": 1, "coverage-missing-non-resource": 2,
   });
   rows[6].enabled = "Yes";
   rows[6].status = "Done";
   rows[6].coverage = "migration.md";
   assert.equal(calculateSummary(rows)["enabled-rules"], 2);
   assert.equal(calculateSummary(rows)["coverage-missing"], 2);
+  assert.equal(calculateSummary(rows)["coverage-missing-resource"], 1);
+  assert.equal(calculateSummary(rows)["coverage-missing-non-resource"], 1);
 });
 
 test("reads linked values by header and ignores issue links in the PR column", () => {
@@ -46,15 +49,17 @@ test("reads linked values by header and ignores issue links in the PR column", (
   const table = {
     tHead: { rows: [{ cells: [
       cell("Status"), cell("tsp linter PR"), cell("Enabled in Spec repo"),
-      cell("PR merged time"), cell("Is valid error rule"), cell("coverage report"),
+      cell("PR merged time"), cell("Is valid error rule"),
+      cell("is resource-related"), cell("coverage report"),
     ] }] },
     tBodies: [{ rows: [{ cells: [
       cell(" Doing "), cell("", [pr + "/", pr.replace("/pull/", "/issues/")]),
-      cell(" Yes "), cell(" - "), cell(" Yes "), cell(" No "),
+      cell(" Yes "), cell(" - "), cell(" Yes "),
+      cell(" Yes "), cell(" No "),
     ] }] }],
   };
   assert.deepEqual(readTable(table), [
-    row({ enabled: "Yes", status: "Doing", coverage: "No", prs: [pr] }),
+    row({ enabled: "Yes", status: "Doing", resourceRelated: "Yes", coverage: "No", prs: [pr] }),
   ]);
 });
 
@@ -119,6 +124,7 @@ test("published table produces the agreed summaries", async () => {
   assert.deepEqual(calculateSummary(readTable(parsed)), {
     "total-rules": 125, "valid-rules": 119, "enabled-rules": 82,
     "merged-not-enabled": 37, "coverage-missing": 28,
+    "coverage-missing-resource": 13, "coverage-missing-non-resource": 15,
   });
   const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
   const cell = (row, name) => row.cells[headers.indexOf(name)];
@@ -209,6 +215,10 @@ test("published table produces the agreed summaries", async () => {
     summary["valid-rules"],
     summary["enabled-rules"] + summary["merged-not-enabled"],
   );
+  assert.equal(
+    summary["coverage-missing"],
+    summary["coverage-missing-resource"] + summary["coverage-missing-non-resource"],
+  );
   const outputs = Object.fromEntries(
     Object.keys(calculateSummary([])).map((id) => [id, { textContent: "-" }]),
   );
@@ -224,6 +234,8 @@ test("published table produces the agreed summaries", async () => {
     await import("../summary.mjs?browser-test");
     assert.equal(outputs["enabled-rules"].textContent, "82");
     assert.equal(outputs["coverage-missing"].textContent, "28");
+    assert.equal(outputs["coverage-missing-resource"].textContent, "13");
+    assert.equal(outputs["coverage-missing-non-resource"].textContent, "15");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
     );

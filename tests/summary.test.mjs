@@ -74,15 +74,15 @@ test("long notes use closed native disclosures only in the notes column", async 
   let shortNotes = 0;
   for (const [, markup] of rows) {
     const cells = Array.from(markup.matchAll(/<td>([\s\S]*?)<\/td>/g), ([, content]) => content);
-    assert.ok(cells.slice(0, 9).every((content) => !content.includes("<details")));
-    const note = cells[9].replace(/<summary>[\s\S]*?<\/summary>/g, "");
+    assert.ok(cells.slice(0, 11).every((content) => !content.includes("<details")));
+    const note = cells[11].replace(/<summary>[\s\S]*?<\/summary>/g, "");
     const text = note.replace(/<[^>]*>/g, "").trim();
     if (text.length > 120) {
       longNotes++;
-      assert.match(cells[9], /^<details class="rule-notes"><summary>Notes<\/summary>[\s\S]+<\/details>$/);
+      assert.match(cells[11], /^<details class="rule-notes"><summary>Notes<\/summary>[\s\S]+<\/details>$/);
     } else {
       shortNotes++;
-      assert.doesNotMatch(cells[9], /<details|<summary/);
+      assert.doesNotMatch(cells[11], /<details|<summary/);
     }
   }
   assert.ok(longNotes > 0);
@@ -93,7 +93,7 @@ test("excluded XmsClientName retains its full context and closure link inside th
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const markup = Array.from(html.matchAll(/<tr>([\s\S]*?)<\/tr>/g), ([, content]) => content)
     .find((content) => content.includes("<td>XmsClientName</td>"));
-  const notes = Array.from(markup.matchAll(/<td>([\s\S]*?)<\/td>/g), ([, content]) => content)[9];
+  const notes = Array.from(markup.matchAll(/<td>([\s\S]*?)<\/td>/g), ([, content]) => content)[11];
   assert.equal(notes, '<details class="rule-notes"><summary>Notes</summary>Deferred outside Phase 1: AutoRest already omits redundant x-ms-client-name, yielding zero Swagger violations on emitted OpenAPI v2. Broader scoped-decorator validation is deferred; no-unnecessary-client-name was not implemented or merged. <a href="https://github.com/Azure/typespec-azure/pull/6261#issuecomment-7607871708">Phase 1 decision and closed-unmerged PR</a>. Disposition confirmed 2026-12-11, not a PR event. Does not apply to XmsClientNameProperty or XmsClientNameParameter.</details>');
 });
 
@@ -150,12 +150,32 @@ test("published table produces the agreed summaries", async () => {
   }
   const statuses = ["Done", "Doing", "Not started", "-"];
   let previousStatus = 0;
+  let resourceRelatedYes = 0;
+  let resourceRelatedNo = 0;
+  let coverageReports = 0;
   parsed.tBodies[0].rows.forEach((row, index) => {
     assert.equal(cell(row, "id").textContent, String(index + 1));
     const status = statuses.indexOf(cell(row, "Status").textContent);
     assert.ok(status >= previousStatus, "rows remain grouped by completion status");
     previousStatus = status;
+    const rel = cell(row, "is resource-related").textContent;
+    assert.ok(["Yes", "No", "-"].includes(rel), `unexpected is resource-related: ${rel}`);
+    if (rel === "Yes") resourceRelatedYes++;
+    if (rel === "No") resourceRelatedNo++;
+    const cov = cell(row, "coverage report");
+    const covLinks = cov.querySelectorAll().map((link) => link.href);
+    if (cov.textContent !== "-") {
+      assert.equal(cov.textContent, "migration.md");
+      assert.equal(covLinks.length, 1);
+      assert.match(covLinks[0], /^https:\/\/github\.com\/.*migration\.md$/);
+      coverageReports++;
+    } else {
+      assert.equal(covLinks.length, 0);
+    }
   });
+  assert.equal(resourceRelatedYes, 36);
+  assert.equal(resourceRelatedNo, 21);
+  assert.equal(coverageReports, 60);
   for (const name of [
     "GetCollectionResponseSchema", "MutabilityWithReadOnly", "SecurityDefinitionsStructure",
     "XmsEnumValidation", "UniqueXmsEnumName", "LroWithOriginalUriAsFinalState",

@@ -4,8 +4,7 @@ export function calculateSummary(rows) {
     "valid-rules": 0,
     "enabled-rules": 0,
     "merged-not-enabled": 0,
-    "review-prs": 0,
-    "not-started": 0,
+    "coverage-missing": 0,
   };
   for (const row of rows) {
     if (row.valid === "Yes") result["valid-rules"]++;
@@ -13,8 +12,7 @@ export function calculateSummary(rows) {
     if (row.enabled === "No" && row.prs.length && row.merged && row.merged !== "-") {
       result["merged-not-enabled"]++;
     }
-    if (row.status === "Doing" && row.prs.length) result["review-prs"]++;
-    if (row.status === "Not started") result["not-started"]++;
+    if ((row.coverage || "").toLowerCase() === "no") result["coverage-missing"]++;
   }
   return result;
 }
@@ -28,6 +26,7 @@ export function readTable(table) {
       enabled: cell("Enabled in Spec repo").textContent.trim(),
       status: cell("Status").textContent.trim(),
       merged: cell("PR merged time").textContent.trim(),
+      coverage: cell("coverage report")?.textContent.trim() ?? "-",
       prs: Array.from(cell("tsp linter PR").querySelectorAll("a[href]"), (link) => link.href)
         .filter((url) => /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+\/?$/.test(url))
         .map((url) => url.replace(/\/$/, "")),

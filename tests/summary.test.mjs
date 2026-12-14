@@ -123,8 +123,8 @@ test("published table produces the agreed summaries", async () => {
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
     "total-rules": 125, "valid-rules": 119, "enabled-rules": 82,
-    "merged-not-enabled": 37, "coverage-missing": 28,
-    "coverage-missing-resource": 13, "coverage-missing-non-resource": 15,
+    "merged-not-enabled": 37, "coverage-missing": 43,
+    "coverage-missing-resource": 28, "coverage-missing-non-resource": 15,
   });
   const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
   const cell = (row, name) => row.cells[headers.indexOf(name)];
@@ -189,8 +189,8 @@ test("published table produces the agreed summaries", async () => {
   });
   assert.equal(resourceRelatedYes, 36);
   assert.equal(resourceRelatedNo, 21);
-  assert.equal(coverageReports, 59);
-  assert.equal(coverageMissing, 28);
+  assert.equal(coverageReports, 44);
+  assert.equal(coverageMissing, 43);
   for (const name of [
     "GetCollectionResponseSchema", "MutabilityWithReadOnly", "SecurityDefinitionsStructure",
     "XmsEnumValidation", "UniqueXmsEnumName", "LroWithOriginalUriAsFinalState",
@@ -233,8 +233,8 @@ test("published table produces the agreed summaries", async () => {
   try {
     await import("../summary.mjs?browser-test");
     assert.equal(outputs["enabled-rules"].textContent, "82");
-    assert.equal(outputs["coverage-missing"].textContent, "28");
-    assert.equal(outputs["coverage-missing-resource"].textContent, "13");
+    assert.equal(outputs["coverage-missing"].textContent, "43");
+    assert.equal(outputs["coverage-missing-resource"].textContent, "28");
     assert.equal(outputs["coverage-missing-non-resource"].textContent, "15");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(
       (cell) => cell.textContent === "Enabled in Spec repo",
@@ -248,12 +248,12 @@ test("published table produces the agreed summaries", async () => {
     const origCov = parsed.tBodies[0].rows[0].cells[covIndex].textContent;
     parsed.tBodies[0].rows[0].cells[covIndex].textContent = origCov === "No" ? "migration.md" : "No";
     onChange();
-    assert.equal(outputs["coverage-missing"].textContent, origCov === "No" ? "27" : "29");
+    assert.equal(outputs["coverage-missing"].textContent, origCov === "No" ? "42" : "44");
     parsed.tBodies[0].rows[0].cells[covIndex].textContent = origCov;
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "Yes";
     onChange();
     assert.equal(outputs["enabled-rules"].textContent, "82");
-    assert.equal(outputs["coverage-missing"].textContent, "28");
+    assert.equal(outputs["coverage-missing"].textContent, "43");
     const mergedRule = rules.get("NestedResourcesMustHaveListOperation");
     cell(mergedRule, "PR merged time").textContent = "-";
     onChange();

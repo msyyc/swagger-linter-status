@@ -34,6 +34,10 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+export function formatSwaggerCardLabel(sw) {
+  return (sw?.resourceRelated || "").toLowerCase() === "yes" ? `(R) ${sw.name}` : sw.name;
+}
+
 export function parseMappingTable(table) {
   const headers = Array.from(table.tHead.rows[0].cells, (c) => c.textContent.trim());
   const idx = (name) => headers.indexOf(name);
@@ -57,6 +61,7 @@ export function parseMappingTable(table) {
     const valid = cell("Is valid error rule")?.textContent.trim() ?? "-";
     const enabled = cell("Enabled in Spec repo")?.textContent.trim() ?? "-";
     const merged = cell("PR merged time")?.textContent.trim() ?? "-";
+    const resourceRelated = cell("is resource-related")?.textContent.trim() ?? "-";
     const covCell = cell("coverage report");
     const notesCell = cell("notes");
 
@@ -120,6 +125,7 @@ export function parseMappingTable(table) {
       valid,
       enabled,
       merged,
+      resourceRelated,
       prs,
       notes: notesText === "-" ? "" : notesText,
       specialKind,
@@ -680,11 +686,12 @@ function initMappingView() {
       g.appendChild(el("rect", { class: "node-rect", x: p.x, y: p.y, width: p.w, height: p.h }));
       g.appendChild(el("rect", { x: p.x, y: p.y, width: 5, height: p.h, rx: 3, fill: color }));
 
+      const displayName = formatSwaggerCardLabel(sw);
       const badgeW = sw.cardinality === "Structural" ? 56 : sw.cardinality === "Unmapped" ? 58 : 30;
       g.appendChild(el("rect", { class: "node-badge-bg", x: p.x + p.w - badgeW - 7, y: p.y + 9, width: badgeW, height: 18, fill: color }));
       g.appendChild(el("text", { class: "node-badge-text", x: p.x + p.w - badgeW / 2 - 7, y: p.y + 21.5, "text-anchor": "middle" }, sw.cardinality));
-      g.appendChild(el("text", { class: "node-label", x: p.x + 12, y: p.y + 22 }, clip(sw.name, 30)));
-      g.appendChild(el("title", {}, `${sw.name} (${sw.cardinality}) • Status: ${sw.status} • Enabled: ${sw.enabled}`));
+      g.appendChild(el("text", { class: "node-label", x: p.x + 12, y: p.y + 22 }, clip(displayName, 30)));
+      g.appendChild(el("title", {}, `${displayName} (${sw.cardinality}) • Status: ${sw.status} • Enabled: ${sw.enabled}`));
 
       g.addEventListener("mouseenter", () => { state.hoveredId = sw.id; applyHighlight(); });
       g.addEventListener("mouseleave", () => { state.hoveredId = null; applyHighlight(); });
@@ -738,8 +745,7 @@ function initMappingView() {
       g.appendChild(el("rect", { class: "node-badge-bg", x: p.x + 7, y: p.y + 9, width: 28, height: 18, fill: color }));
       g.appendChild(el("text", { class: "node-badge-text", x: p.x + 21, y: p.y + 21.5, "text-anchor": "middle" }, refBadge));
 
-      g.appendChild(el("text", { class: "node-label", x: p.x + 41, y: p.y + 16 }, clip(mig.label, 31)));
-      g.appendChild(el("text", { class: "node-sub", x: p.x + 41, y: p.y + 29.5 }, clip(mig.sub, 36)));
+      g.appendChild(el("text", { class: "node-label", x: p.x + 41, y: p.y + 22 }, "migration.md"));
       g.appendChild(el("title", {}, `${mig.url} (referenced by ${mig.swaggerIds.length} Swagger rule(s))`));
 
       g.addEventListener("mouseenter", () => { state.hoveredId = mig.id; applyHighlight(); });

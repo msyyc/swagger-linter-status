@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { normalizeUrl, parseMappingTable, parseMigrationLabel } from "../mapping.mjs";
+import { formatSwaggerCardLabel, normalizeUrl, parseMappingTable, parseMigrationLabel } from "../mapping.mjs";
 
 const cell = (textContent, links = []) => ({
   textContent,
@@ -38,7 +38,7 @@ function makeTable(rows) {
           cell(r.status || "Done"),
           cell(r.valid || "Yes"),
           cell(r.enabled || "Yes"),
-          cell("-"),
+          cell(r.resourceRelated || "-"),
           cell(r.cov ? "migration.md" : "-", r.cov ? [{ href: r.cov, textContent: "migration.md" }] : []),
           cell(r.notes || "-"),
         ],
@@ -116,4 +116,16 @@ test("parseMigrationLabel extracts folder/filename and owner/repo", () => {
     label: "resource-path-validation/migration.md",
     sub: "Azure/typespec-azure",
   });
+});
+
+test("formatSwaggerCardLabel prefixes (R) only for resource-related rules", () => {
+  const table = makeTable([
+    { sw: "ResourceRule", tsp: "@azure-tools/typespec-azure-resource-manager/r1", resourceRelated: "Yes" },
+    { sw: "NonResourceRule", tsp: "@azure-tools/typespec-azure-core/r2", resourceRelated: "No" },
+    { sw: "UnclassifiedRule", tsp: "@azure-tools/typespec-azure-core/r3", resourceRelated: "-" },
+  ]);
+  const data = parseMappingTable(table);
+  assert.equal(formatSwaggerCardLabel(data.swById.get("sw:ResourceRule")), "(R) ResourceRule");
+  assert.equal(formatSwaggerCardLabel(data.swById.get("sw:NonResourceRule")), "NonResourceRule");
+  assert.equal(formatSwaggerCardLabel(data.swById.get("sw:UnclassifiedRule")), "UnclassifiedRule");
 });

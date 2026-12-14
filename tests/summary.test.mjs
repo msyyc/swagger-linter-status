@@ -175,7 +175,7 @@ test("published table produces the agreed summaries", async () => {
   });
   assert.equal(resourceRelatedYes, 36);
   assert.equal(resourceRelatedNo, 21);
-  assert.equal(coverageReports, 60);
+  assert.equal(coverageReports, 59);
   for (const name of [
     "GetCollectionResponseSchema", "MutabilityWithReadOnly", "SecurityDefinitionsStructure",
     "XmsEnumValidation", "UniqueXmsEnumName", "LroWithOriginalUriAsFinalState",

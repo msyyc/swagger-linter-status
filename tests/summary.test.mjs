@@ -145,10 +145,10 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 119,
-    "implemented-rules": 119, "not-implemented-rules": 0,
-    "enabled-rules": 82, "merged-not-enabled": 37,
-    "coverage-total": 87, "coverage-available": 50, "coverage-missing": 37,
+    "total-rules": 125, "valid-rules": 118,
+    "implemented-rules": 118, "not-implemented-rules": 0,
+    "enabled-rules": 82, "merged-not-enabled": 36,
+    "coverage-total": 86, "coverage-available": 49, "coverage-missing": 37,
     "coverage-missing-resource": 22, "coverage-missing-non-resource": 15,
   });
   const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
@@ -209,12 +209,15 @@ test("published table produces the agreed summaries", async () => {
     } else {
       assert.equal(cov.textContent, "-");
       assert.equal(covLinks.length, 0);
-      assert.ok(tspLib === "TypeSpec structural" || tspLib === "-", `expected No instead of - on ${tspLib}`);
+      assert.ok(
+        tspLib === "TypeSpec structural" || tspLib === "-" || cell(row, "Is valid error rule").textContent === "No",
+        `expected No instead of - on ${tspLib}`,
+      );
     }
   });
   assert.equal(resourceRelatedYes, 36);
   assert.equal(resourceRelatedNo, 21);
-  assert.equal(coverageReports, 50);
+  assert.equal(coverageReports, 49);
   assert.equal(coverageMissing, 37);
   for (const name of [
     "GetCollectionResponseSchema", "MutabilityWithReadOnly", "SecurityDefinitionsStructure",
@@ -229,7 +232,7 @@ test("published table produces the agreed summaries", async () => {
   }
   for (const name of [
     "XmsPathsMustOverloadPaths", "XmsParameterLocation", "ResourceHasXMsResourceEnabled",
-    "Rpaas_ResourceProvisioningState", "GuidUsage", "XmsClientName",
+    "Rpaas_ResourceProvisioningState", "GuidUsage", "XmsClientName", "ExtensionResourcePathPattern",
   ]) {
     assert.equal(cell(rules.get(name), "Is valid error rule").textContent, "No");
     assert.equal(cell(rules.get(name), "Status").textContent, "-");
@@ -272,18 +275,18 @@ test("published table produces the agreed summaries", async () => {
   };
   try {
     await import("../summary.mjs?browser-test");
-    assert.equal(outputs["implemented-rules"].textContent, "119");
+    assert.equal(outputs["implemented-rules"].textContent, "118");
     assert.equal(outputs["not-implemented-rules"].textContent, "0");
     assert.equal(outputs["implemented-status"].textContent, "Done");
     assert.equal(outputs["implemented-progress"].style.width, "100.0%");
     assert.equal(outputs["enabled-rules"].textContent, "82");
     assert.equal(outputs["enabled-status"].textContent, "In progress");
-    assert.equal(outputs["enabled-progress"].style.width, "68.9%");
-    assert.equal(outputs["coverage-total"].textContent, "87");
-    assert.equal(outputs["coverage-available"].textContent, "50");
+    assert.equal(outputs["enabled-progress"].style.width, "69.5%");
+    assert.equal(outputs["coverage-total"].textContent, "86");
+    assert.equal(outputs["coverage-available"].textContent, "49");
     assert.equal(outputs["coverage-missing"].textContent, "37");
     assert.equal(outputs["coverage-status"].textContent, "In progress");
-    assert.equal(outputs["coverage-progress"].style.width, "57.5%");
+    assert.equal(outputs["coverage-progress"].style.width, "57.0%");
     assert.equal(outputs["coverage-missing-pill"].textContent, "37 missing");
     assert.equal(outputs["coverage-missing-resource"].textContent, "22");
     assert.equal(outputs["coverage-missing-non-resource"].textContent, "15");
@@ -308,10 +311,10 @@ test("published table produces the agreed summaries", async () => {
     const mergedRule = rules.get("NestedResourcesMustHaveListOperation");
     cell(mergedRule, "PR merged time").textContent = "-";
     onChange();
-    assert.equal(outputs["merged-not-enabled"].textContent, "36");
+    assert.equal(outputs["merged-not-enabled"].textContent, "35");
     cell(mergedRule, "PR merged time").textContent = "2026-12-11";
     onChange();
-    assert.equal(outputs["merged-not-enabled"].textContent, "37");
+    assert.equal(outputs["merged-not-enabled"].textContent, "36");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;

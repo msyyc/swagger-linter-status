@@ -20,10 +20,10 @@ export function calculateSummary(rows) {
       } else {
         result["not-implemented-rules"]++;
       }
-    }
-    if (row.status === "Done" && row.enabled === "Yes") result["enabled-rules"]++;
-    if (row.enabled === "No" && row.prs.length && row.merged && row.merged !== "-") {
-      result["merged-not-enabled"]++;
+      if (row.status === "Done" && row.enabled === "Yes") result["enabled-rules"]++;
+      if (row.enabled === "No" && row.prs.length && row.merged && row.merged !== "-") {
+        result["merged-not-enabled"]++;
+      }
     }
     const cov = (row.coverage || "").trim().toLowerCase();
     if (cov && cov !== "-") {

@@ -114,7 +114,11 @@ test("summary cards nest milestone and coverage breakdown sub-cards", async () =
   const summaryMarkup = html.match(/<dl class="summary"[\s\S]*?<\/dl>/)[0];
   assert.match(
     summaryMarkup,
-    /<dt>Total valid error rules<\/dt>\s*<dd id="valid-rules">-<\/dd>\s*<div class="summary-subcards" aria-label="Total valid error rules milestones">[\s\S]*?id="implemented-rules"[\s\S]*?id="not-implemented-rules"[\s\S]*?id="enabled-rules"[\s\S]*?id="merged-not-enabled"/,
+    /<dt>Total valid error rules<\/dt>\s*<dd id="valid-rules">-<\/dd>\s*<div class="summary-subcards" aria-label="Total valid error rules milestones">[\s\S]*?id="open-burndown"[\s\S]*?id="implemented-rules"[\s\S]*?id="not-implemented-rules"[\s\S]*?id="enabled-rules"[\s\S]*?id="merged-not-enabled"/,
+  );
+  assert.match(
+    html,
+    /<dialog class="chart-dialog" id="burndown-dialog"[\s\S]*?id="close-burndown"[\s\S]*?0 remaining — Done \(Dec 11\)[\s\S]*?<\/dialog>/,
   );
   assert.match(
     summaryMarkup,

@@ -97,4 +97,15 @@ if (typeof document !== "undefined") {
     attributes: true,
     attributeFilter: ["href"],
   });
+
+  const dialog = document.getElementById("burndown-dialog");
+  const openBtn = document.getElementById("open-burndown");
+  const closeBtn = document.getElementById("close-burndown");
+  if (dialog && openBtn) {
+    openBtn.addEventListener("click", () => dialog.showModal());
+    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
 }

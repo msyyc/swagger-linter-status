@@ -44,6 +44,11 @@
         gap: 6px;
         margin-bottom: 6px;
       }
+      .milestone-header-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
       .milestone-title {
         font-size: 12px;
         font-weight: 600;
@@ -73,6 +78,118 @@
         background: #eaeef2;
         border: 1px solid #d1d9e0;
       }
+      .chart-trigger-btn {
+        appearance: none;
+        display: inline-block;
+        padding: 1px 7px;
+        border: 1px solid #d1d9e0;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #0969da;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.4;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .chart-trigger-btn:hover {
+        border-color: #0969da;
+        background: #ddf4ff;
+      }
+      .chart-trigger-btn:focus-visible {
+        outline: 2px solid #0969da;
+        outline-offset: 2px;
+      }
+      dialog.chart-dialog {
+        --chart-bg: #ffffff;
+        --chart-text: #1f2328;
+        --chart-muted: #57606a;
+        --chart-border: #d1d9e0;
+        --chart-subcard-bg: #f6f8fa;
+        --chart-grid: #eaeef2;
+        --chart-done-fg: #1a7f37;
+        --chart-done-bg: #dafbe1;
+        --chart-done-border: #82e596;
+        --chart-bar-done: #1f883d;
+        --chart-bar-wip: #0969da;
+        --chart-planned: #8c959f;
+        width: min(920px, calc(100vw - 32px));
+        max-height: calc(100dvh - 32px);
+        padding: 0;
+        border: 1px solid var(--chart-border);
+        border-radius: 10px;
+        background: var(--chart-bg);
+        color: var(--chart-text);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+        overflow: auto;
+      }
+      dialog.chart-dialog::backdrop {
+        background: rgba(13, 17, 23, 0.55);
+        backdrop-filter: blur(2px);
+      }
+      .chart-dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px 12px;
+        border-bottom: 1px solid var(--chart-border);
+      }
+      .chart-dialog-header h2 {
+        margin: 0;
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chart-dialog-subtitle {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--chart-muted);
+      }
+      .chart-close-btn {
+        appearance: none;
+        border: 1px solid var(--chart-border);
+        background: var(--chart-subcard-bg);
+        color: var(--chart-text);
+        border-radius: 6px;
+        padding: 5px 10px;
+        font: 13px/1.2 inherit;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .chart-close-btn:hover {
+        border-color: var(--chart-bar-wip);
+        color: var(--chart-bar-wip);
+      }
+      .chart-dialog-body { padding: 16px 20px 20px; }
+      .chart-svg { display: block; width: 100%; height: auto; }
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--chart-text);
+      }
+      .chart-legend-item { display: inline-flex; align-items: center; gap: 8px; }
+      .legend-swatch { display: inline-block; width: 22px; height: 0; }
+      .legend-swatch.actual { border-top: 3px solid var(--chart-bar-wip); }
+      .legend-swatch.planned { border-top: 2.5px dashed var(--chart-planned); }
+      .chart-note {
+        margin: 14px 0 0;
+        padding: 10px 12px;
+        border: 1px solid var(--chart-border);
+        border-radius: 6px;
+        background: var(--chart-subcard-bg);
+        font-size: 12.5px;
+        color: var(--chart-muted);
+      }
+      .chart-note strong { color: var(--chart-text); }
       .milestone-metrics {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -146,6 +263,22 @@
         .status-pill.done { color: #3fb950; background: rgba(46, 160, 67, 0.15); border-color: rgba(63, 185, 80, 0.4); }
         .status-pill.wip { color: #58a6ff; background: rgba(56, 139, 253, 0.15); border-color: rgba(88, 166, 255, 0.4); }
         .status-pill.neutral { color: #8b949e; background: #21262d; border-color: #3d444d; }
+        .chart-trigger-btn { background: #0d1117; border-color: #3d444d; color: #58a6ff; }
+        .chart-trigger-btn:hover { border-color: #58a6ff; background: rgba(56, 139, 253, 0.15); }
+        dialog.chart-dialog {
+          --chart-bg: #0d1117;
+          --chart-text: #e6edf3;
+          --chart-muted: #8b949e;
+          --chart-border: #3d444d;
+          --chart-subcard-bg: #161b22;
+          --chart-grid: #21262d;
+          --chart-done-fg: #3fb950;
+          --chart-done-bg: rgba(46, 160, 67, 0.15);
+          --chart-done-border: rgba(63, 185, 80, 0.4);
+          --chart-bar-done: #3fb950;
+          --chart-bar-wip: #58a6ff;
+          --chart-planned: #6e7681;
+        }
         .progress-track { background: #21262d; }
         .progress-fill.done { background: #3fb950; }
         .progress-fill.wip { background: #58a6ff; }
@@ -304,7 +437,10 @@
             <div class="milestone-subcard">
               <div class="milestone-header">
                 <span class="milestone-title">Implementation</span>
-                <span class="status-pill done" id="implemented-status">Done</span>
+                <span class="milestone-header-actions">
+                  <button type="button" class="chart-trigger-btn" id="open-burndown" aria-haspopup="dialog" aria-controls="burndown-dialog">Burndown Chart</button>
+                  <span class="status-pill done" id="implemented-status">Done</span>
+                </span>
               </div>
               <div class="milestone-metrics">
                 <div>
@@ -383,6 +519,96 @@
           </div>
         </div>
       </dl>
+      <dialog class="chart-dialog" id="burndown-dialog" aria-labelledby="burndown-dialog-title">
+        <div class="chart-dialog-header">
+          <div>
+            <h2 id="burndown-dialog-title">
+              Implementation Burn-Down Chart
+              <span class="status-pill done">Completed Dec 11 (ahead of schedule)</span>
+            </h2>
+            <p class="chart-dialog-subtitle">Remaining valid error-level ARM rules to implement &amp; merge (Nov 30 – Dec 31, 2026)</p>
+          </div>
+          <button type="button" class="chart-close-btn" id="close-burndown" aria-label="Close burndown chart">Close (Esc)</button>
+        </div>
+        <div class="chart-dialog-body">
+          <svg class="chart-svg" viewBox="0 0 860 360" role="img" aria-label="Implementation burndown chart showing remaining rules dropping from 37 on Nov 30 to 29 on Dec 04 and 0 on Dec 11, ahead of the Dec 18 target and Dec 31 EOY plan.">
+            <g stroke="var(--chart-grid)" stroke-width="1">
+              <line x1="72" y1="36" x2="820" y2="36"/>
+              <line x1="72" y1="69" x2="820" y2="69"/>
+              <line x1="72" y1="102" x2="820" y2="102"/>
+              <line x1="72" y1="135" x2="820" y2="135"/>
+              <line x1="72" y1="168" x2="820" y2="168"/>
+              <line x1="72" y1="201" x2="820" y2="201"/>
+              <line x1="72" y1="234" x2="820" y2="234"/>
+              <line x1="72" y1="267" x2="820" y2="267"/>
+            </g>
+            <line x1="72" y1="300" x2="820" y2="300" stroke="var(--chart-muted)" stroke-width="1.5"/>
+
+            <g fill="var(--chart-muted)" font-size="12" text-anchor="end">
+              <text x="60" y="40">40</text>
+              <text x="60" y="73">35</text>
+              <text x="60" y="106">30</text>
+              <text x="60" y="139">25</text>
+              <text x="60" y="172">20</text>
+              <text x="60" y="205">15</text>
+              <text x="60" y="238">10</text>
+              <text x="60" y="271">5</text>
+              <text x="60" y="304">0</text>
+            </g>
+            <text x="20" y="168" fill="var(--chart-muted)" font-size="12.5" font-weight="600" text-anchor="middle" transform="rotate(-90 20 168)">Remaining Rules</text>
+
+            <g fill="var(--chart-muted)" font-size="12" text-anchor="middle">
+              <text x="72" y="324">Nov 30</text>
+              <text x="72" y="340" font-size="11">(Mon)</text>
+              <text x="168.5" y="324">Dec 04</text>
+              <text x="168.5" y="340" font-size="11">(Fri)</text>
+              <text x="337.4" y="324" fill="var(--chart-done-fg)" font-weight="700">Dec 11</text>
+              <text x="337.4" y="340" fill="var(--chart-done-fg)" font-size="11" font-weight="600">(Fri · Done)</text>
+              <text x="506.3" y="324">Dec 18</text>
+              <text x="506.3" y="340" font-size="11">(Fri)</text>
+              <text x="675.2" y="324">Dec 25</text>
+              <text x="675.2" y="340" font-size="11">(Fri)</text>
+              <text x="820" y="324" font-weight="600" fill="var(--chart-text)">Dec 31</text>
+              <text x="820" y="340" font-size="11">(EOY)</text>
+            </g>
+
+            <polyline fill="none" stroke="var(--chart-planned)" stroke-width="2.25" stroke-dasharray="6 5"
+              points="72,55.8 337.4,141.6 506.3,194.4 675.2,253.8 820,300"/>
+            <circle cx="337.4" cy="141.6" r="4.5" fill="var(--chart-bg)" stroke="var(--chart-planned)" stroke-width="2"/>
+            <text x="337.4" y="128" fill="var(--chart-muted)" font-size="12" text-anchor="middle">24</text>
+            <circle cx="506.3" cy="194.4" r="4.5" fill="var(--chart-bg)" stroke="var(--chart-planned)" stroke-width="2"/>
+            <text x="506.3" y="180" fill="var(--chart-muted)" font-size="12" text-anchor="middle">16</text>
+            <circle cx="675.2" cy="253.8" r="4.5" fill="var(--chart-bg)" stroke="var(--chart-planned)" stroke-width="2"/>
+            <text x="675.2" y="240" fill="var(--chart-muted)" font-size="12" text-anchor="middle">7</text>
+            <circle cx="820" cy="300" r="5" fill="var(--chart-planned)"/>
+            <text x="820" y="286" fill="var(--chart-muted)" font-size="12" text-anchor="middle">0</text>
+
+            <polyline fill="none" stroke="var(--chart-bar-wip)" stroke-width="3"
+              points="72,55.8 168.5,108.6 337.4,300"/>
+
+            <circle cx="72" cy="55.8" r="5.5" fill="var(--chart-bg)" stroke="var(--chart-bar-wip)" stroke-width="2.5"/>
+            <text x="84" y="47" fill="var(--chart-bar-wip)" font-size="12.5" font-weight="700">37 (21 in review, 16 not started)</text>
+
+            <circle cx="168.5" cy="108.6" r="5.5" fill="var(--chart-bar-wip)"/>
+            <text x="168.5" y="132" fill="var(--chart-bar-wip)" font-size="12.5" font-weight="700" text-anchor="middle">29 remaining</text>
+            <text x="168.5" y="148" fill="var(--chart-muted)" font-size="11.5" text-anchor="middle">(13 in review, 16 not started)</text>
+
+            <circle cx="337.4" cy="300" r="6.5" fill="var(--chart-bar-done)" stroke="var(--chart-bg)" stroke-width="2"/>
+            <rect x="352" y="255" width="236" height="40" rx="6" fill="var(--chart-done-bg)" stroke="var(--chart-done-border)" stroke-width="1"/>
+            <text x="364" y="272" fill="var(--chart-done-fg)" font-size="12.5" font-weight="700">0 remaining — Done (Dec 11)</text>
+            <text x="364" y="287" fill="var(--chart-muted)" font-size="11">20 days ahead of EOY · 1 wk ahead of Dec 18</text>
+          </svg>
+
+          <div class="chart-legend" aria-label="Chart legend">
+            <span class="chart-legend-item"><span class="legend-swatch actual"></span>Actual remaining to implement (Fridays)</span>
+            <span class="chart-legend-item"><span class="legend-swatch planned"></span>Planned implementation to EOY (37 → 0)</span>
+          </div>
+
+          <p class="chart-note">
+            <strong>Week of Dec 7–11 (29 → 0):</strong> Completed 26 valid error-level rules (20 PRs merged + 6 confirmed already covered by TypeSpec), and reclassified 3 rules as invalid with the TypeSpec team — bringing total valid error rules from 122 to 119 (all 119 / 119 implemented).
+          </p>
+        </div>
+      </dialog>
       <div class="view-tabs" role="tablist" aria-label="Dashboard views">
         <button class="view-tab" id="tab-table" role="tab" aria-selected="true" aria-controls="panel-table">Status Table</button>
         <button class="view-tab" id="tab-mapping" role="tab" aria-selected="false" aria-controls="panel-mapping">Mapping Graph</button>
@@ -2197,7 +2423,7 @@
 </table></markdown-accessiblity-table>
       </div>
     </main>
-    <script type="module" src="summary.mjs?v=c680fd59fa58"></script>
+    <script type="module" src="summary.mjs?v=e128c9741c7b"></script>
     <script type="module" src="mapping.mjs?v=fadd5a1cca86"></script>
   </body>
 </html>

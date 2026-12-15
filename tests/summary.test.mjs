@@ -103,6 +103,15 @@ test("excluded XmsClientName retains its full context and closure link inside th
   assert.equal(notes, '<details class="rule-notes"><summary>Notes</summary>Deferred outside Phase 1: AutoRest already omits redundant x-ms-client-name, yielding zero Swagger violations on emitted OpenAPI v2. Broader scoped-decorator validation is deferred; no-unnecessary-client-name was not implemented or merged. <a href="https://github.com/Azure/typespec-azure/pull/6261#issuecomment-7607871708">Phase 1 decision and closed-unmerged PR</a>. Disposition confirmed 2026-12-11, not a PR event. Does not apply to XmsClientNameProperty or XmsClientNameParameter.</details>');
 });
 
+test("valid error rules card nests enabled and merged-not-enabled sub-cards", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const summaryMarkup = html.match(/<dl class="summary"[\s\S]*?<\/dl>/)[0];
+  assert.match(
+    summaryMarkup,
+    /<div>\s*<dt>Total valid error rules<\/dt>\s*<dd id="valid-rules">-<\/dd>\s*<div class="summary-subcards" aria-label="Total valid error rules breakdown">[\s\S]*?id="enabled-rules"[\s\S]*?id="merged-not-enabled"[\s\S]*?<\/div>\s*<\/div>/,
+  );
+});
+
 test("published table produces the agreed summaries", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const text = (value) => value.replace(/<[^>]*>/g, "").trim();

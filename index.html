@@ -229,9 +229,20 @@
     <main>
       <dl class="summary" aria-label="Rule summary">
         <div><dt>Total error rules</dt><dd id="total-rules">-</dd></div>
-        <div><dt>Total valid error rules</dt><dd id="valid-rules">-</dd></div>
-        <div><dt>Completed and enabled rules</dt><dd id="enabled-rules">-</dd></div>
-        <div><dt>PR merged but rule not enabled</dt><dd id="merged-not-enabled">-</dd></div>
+        <div>
+          <dt>Total valid error rules</dt>
+          <dd id="valid-rules">-</dd>
+          <div class="summary-subcards" aria-label="Total valid error rules breakdown">
+            <div class="summary-subcard">
+              <span class="summary-subcard-label">Completed and enabled rules</span>
+              <span class="summary-subcard-value" id="enabled-rules">-</span>
+            </div>
+            <div class="summary-subcard">
+              <span class="summary-subcard-label">PR merged but rule not enabled</span>
+              <span class="summary-subcard-value" id="merged-not-enabled">-</span>
+            </div>
+          </div>
+        </div>
         <div>
           <dt>Coverage report missing</dt>
           <dd id="coverage-missing">-</dd>

@@ -29,14 +29,20 @@ test("counts valid, enabled, merged-not-enabled, and missing coverage reports", 
     row({ merged: "2026-12-03" }),
   ];
   assert.deepEqual(calculateSummary(rows), {
-    "total-rules": 9, "valid-rules": 8, "enabled-rules": 1,
-    "merged-not-enabled": 2, "coverage-missing": 3,
+    "total-rules": 9, "valid-rules": 8,
+    "implemented-rules": 4, "not-implemented-rules": 4,
+    "enabled-rules": 1, "merged-not-enabled": 2,
+    "coverage-total": 4, "coverage-available": 1, "coverage-missing": 3,
     "coverage-missing-resource": 1, "coverage-missing-non-resource": 2,
   });
   rows[6].enabled = "Yes";
   rows[6].status = "Done";
   rows[6].coverage = "migration.md";
+  assert.equal(calculateSummary(rows)["implemented-rules"], 5);
+  assert.equal(calculateSummary(rows)["not-implemented-rules"], 3);
   assert.equal(calculateSummary(rows)["enabled-rules"], 2);
+  assert.equal(calculateSummary(rows)["coverage-total"], 4);
+  assert.equal(calculateSummary(rows)["coverage-available"], 2);
   assert.equal(calculateSummary(rows)["coverage-missing"], 2);
   assert.equal(calculateSummary(rows)["coverage-missing-resource"], 1);
   assert.equal(calculateSummary(rows)["coverage-missing-non-resource"], 1);
@@ -103,12 +109,16 @@ test("excluded XmsClientName retains its full context and closure link inside th
   assert.equal(notes, '<details class="rule-notes"><summary>Notes</summary>Deferred outside Phase 1: AutoRest already omits redundant x-ms-client-name, yielding zero Swagger violations on emitted OpenAPI v2. Broader scoped-decorator validation is deferred; no-unnecessary-client-name was not implemented or merged. <a href="https://github.com/Azure/typespec-azure/pull/6261#issuecomment-7607871708">Phase 1 decision and closed-unmerged PR</a>. Disposition confirmed 2026-12-11, not a PR event. Does not apply to XmsClientNameProperty or XmsClientNameParameter.</details>');
 });
 
-test("valid error rules card nests enabled and merged-not-enabled sub-cards", async () => {
+test("summary cards nest milestone and coverage breakdown sub-cards", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const summaryMarkup = html.match(/<dl class="summary"[\s\S]*?<\/dl>/)[0];
   assert.match(
     summaryMarkup,
-    /<div>\s*<dt>Total valid error rules<\/dt>\s*<dd id="valid-rules">-<\/dd>\s*<div class="summary-subcards" aria-label="Total valid error rules breakdown">[\s\S]*?id="enabled-rules"[\s\S]*?id="merged-not-enabled"[\s\S]*?<\/div>\s*<\/div>/,
+    /<dt>Total valid error rules<\/dt>\s*<dd id="valid-rules">-<\/dd>\s*<div class="summary-subcards" aria-label="Total valid error rules milestones">[\s\S]*?id="implemented-rules"[\s\S]*?id="not-implemented-rules"[\s\S]*?id="enabled-rules"[\s\S]*?id="merged-not-enabled"/,
+  );
+  assert.match(
+    summaryMarkup,
+    /<dt>Coverage reports<\/dt>\s*<dd id="coverage-total">-<\/dd>\s*<div class="summary-subcards" aria-label="Coverage reports breakdown">[\s\S]*?id="coverage-available"[\s\S]*?id="coverage-missing"[\s\S]*?id="coverage-missing-resource"[\s\S]*?id="coverage-missing-non-resource"/,
   );
 });
 
@@ -131,8 +141,10 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 119, "enabled-rules": 82,
-    "merged-not-enabled": 37, "coverage-missing": 43,
+    "total-rules": 125, "valid-rules": 119,
+    "implemented-rules": 119, "not-implemented-rules": 0,
+    "enabled-rules": 82, "merged-not-enabled": 37,
+    "coverage-total": 87, "coverage-available": 44, "coverage-missing": 43,
     "coverage-missing-resource": 28, "coverage-missing-non-resource": 15,
   });
   const headers = parsed.tHead.rows[0].cells.map((cell) => cell.textContent);
@@ -222,15 +234,30 @@ test("published table produces the agreed summaries", async () => {
   const summary = calculateSummary(readTable(parsed));
   assert.equal(
     summary["valid-rules"],
+    summary["implemented-rules"] + summary["not-implemented-rules"],
+  );
+  assert.equal(
+    summary["valid-rules"],
     summary["enabled-rules"] + summary["merged-not-enabled"],
+  );
+  assert.equal(
+    summary["coverage-total"],
+    summary["coverage-available"] + summary["coverage-missing"],
   );
   assert.equal(
     summary["coverage-missing"],
     summary["coverage-missing-resource"] + summary["coverage-missing-non-resource"],
   );
-  const outputs = Object.fromEntries(
-    Object.keys(calculateSummary([])).map((id) => [id, { textContent: "-" }]),
-  );
+  const outputs = Object.fromEntries([
+    ...Object.keys(calculateSummary([])).map((id) => [id, { textContent: "-" }]),
+    ["implemented-progress", { style: { width: "" }, className: "" }],
+    ["implemented-status", { textContent: "", className: "" }],
+    ["enabled-progress", { style: { width: "" }, className: "" }],
+    ["enabled-status", { textContent: "", className: "" }],
+    ["coverage-progress", { style: { width: "" }, className: "" }],
+    ["coverage-status", { textContent: "", className: "" }],
+    ["coverage-missing-pill", { textContent: "" }],
+  ]);
   let onChange;
   globalThis.document = {
     getElementById: (id) => id === "rules" ? parsed : outputs[id],
@@ -241,8 +268,19 @@ test("published table produces the agreed summaries", async () => {
   };
   try {
     await import("../summary.mjs?browser-test");
+    assert.equal(outputs["implemented-rules"].textContent, "119");
+    assert.equal(outputs["not-implemented-rules"].textContent, "0");
+    assert.equal(outputs["implemented-status"].textContent, "Done");
+    assert.equal(outputs["implemented-progress"].style.width, "100.0%");
     assert.equal(outputs["enabled-rules"].textContent, "82");
+    assert.equal(outputs["enabled-status"].textContent, "In progress");
+    assert.equal(outputs["enabled-progress"].style.width, "68.9%");
+    assert.equal(outputs["coverage-total"].textContent, "87");
+    assert.equal(outputs["coverage-available"].textContent, "44");
     assert.equal(outputs["coverage-missing"].textContent, "43");
+    assert.equal(outputs["coverage-status"].textContent, "In progress");
+    assert.equal(outputs["coverage-progress"].style.width, "50.6%");
+    assert.equal(outputs["coverage-missing-pill"].textContent, "43 missing");
     assert.equal(outputs["coverage-missing-resource"].textContent, "28");
     assert.equal(outputs["coverage-missing-non-resource"].textContent, "15");
     const enabledIndex = parsed.tHead.rows[0].cells.findIndex(

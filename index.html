@@ -13,7 +13,15 @@
         font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
       main { max-width: 1800px; margin: auto; padding: 16px; }
-      .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 16px; }
+      .summary {
+        display: grid;
+        grid-template-columns: minmax(170px, 0.55fr) minmax(360px, 1.25fr) minmax(360px, 1.25fr);
+        gap: 12px;
+        margin: 0 0 16px;
+      }
+      @media (max-width: 1080px) {
+        .summary { grid-template-columns: 1fr; }
+      }
       .summary > div { padding: 12px 16px; border: 1px solid #d1d9e0; border-radius: 6px; }
       .summary dt { font-weight: 600; }
       .summary dd { margin: 4px 0 0; font-size: 28px; font-weight: 600; }
@@ -23,24 +31,77 @@
         gap: 8px;
         margin-top: 10px;
       }
-      .summary-subcard {
-        padding: 6px 8px;
+      .milestone-subcard {
+        padding: 8px 10px;
         border: 1px solid #d1d9e0;
         border-radius: 6px;
         background: #f6f8fa;
       }
-      .summary-subcard-label {
-        display: block;
+      .milestone-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .milestone-title {
         font-size: 12px;
         font-weight: 600;
+        color: #1f2328;
+      }
+      .status-pill {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+      .status-pill.done {
+        color: #1a7f37;
+        background: #dafbe1;
+        border: 1px solid #82e596;
+      }
+      .status-pill.wip {
+        color: #0969da;
+        background: #ddf4ff;
+        border: 1px solid #80ccff;
+      }
+      .status-pill.neutral {
+        color: #57606a;
+        background: #eaeef2;
+        border: 1px solid #d1d9e0;
+      }
+      .milestone-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .milestone-metric-label {
+        display: block;
+        font-size: 11.5px;
         color: #57606a;
       }
-      .summary-subcard-value {
+      .milestone-metric-value {
         display: block;
-        margin-top: 2px;
         font-size: 18px;
         font-weight: 600;
+        line-height: 1.25;
       }
+      .progress-track {
+        height: 4px;
+        margin-top: 8px;
+        border-radius: 999px;
+        background: #eaeef2;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+      }
+      .progress-fill.done { background: #1f883d; }
+      .progress-fill.wip { background: #0969da; }
       .table-container { overflow: auto; max-height: 75dvh; }
       .table-container:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
       table { width: 100%; min-width: 1480px; border-collapse: separate; border-spacing: 0; }
@@ -79,8 +140,15 @@
       @media (prefers-color-scheme: dark) {
         body { color: #e6edf3; background: #0d1117; }
         .summary > div { border-color: #3d444d; }
-        .summary-subcard { border-color: #3d444d; background: #161b22; }
-        .summary-subcard-label { color: #8b949e; }
+        .milestone-subcard { border-color: #3d444d; background: #161b22; }
+        .milestone-title { color: #e6edf3; }
+        .milestone-metric-label { color: #8b949e; }
+        .status-pill.done { color: #3fb950; background: rgba(46, 160, 67, 0.15); border-color: rgba(63, 185, 80, 0.4); }
+        .status-pill.wip { color: #58a6ff; background: rgba(56, 139, 253, 0.15); border-color: rgba(88, 166, 255, 0.4); }
+        .status-pill.neutral { color: #8b949e; background: #21262d; border-color: #3d444d; }
+        .progress-track { background: #21262d; }
+        .progress-fill.done { background: #3fb950; }
+        .progress-fill.wip { background: #58a6ff; }
         th, td { border-color: #3d444d; }
         th:first-child, td:first-child { border-left-color: #3d444d; }
         th { background: #161b22; }
@@ -232,28 +300,85 @@
         <div>
           <dt>Total valid error rules</dt>
           <dd id="valid-rules">-</dd>
-          <div class="summary-subcards" aria-label="Total valid error rules breakdown">
-            <div class="summary-subcard">
-              <span class="summary-subcard-label">Completed and enabled rules</span>
-              <span class="summary-subcard-value" id="enabled-rules">-</span>
+          <div class="summary-subcards" aria-label="Total valid error rules milestones">
+            <div class="milestone-subcard">
+              <div class="milestone-header">
+                <span class="milestone-title">Implementation</span>
+                <span class="status-pill done" id="implemented-status">Done</span>
+              </div>
+              <div class="milestone-metrics">
+                <div>
+                  <span class="milestone-metric-label">Implemented</span>
+                  <span class="milestone-metric-value" id="implemented-rules">-</span>
+                </div>
+                <div>
+                  <span class="milestone-metric-label">Remaining</span>
+                  <span class="milestone-metric-value" id="not-implemented-rules">-</span>
+                </div>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill done" id="implemented-progress" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="summary-subcard">
-              <span class="summary-subcard-label">PR merged but rule not enabled</span>
-              <span class="summary-subcard-value" id="merged-not-enabled">-</span>
+            <div class="milestone-subcard">
+              <div class="milestone-header">
+                <span class="milestone-title">Enablement (Spec repo)</span>
+                <span class="status-pill wip" id="enabled-status">In progress</span>
+              </div>
+              <div class="milestone-metrics">
+                <div>
+                  <span class="milestone-metric-label">Enabled</span>
+                  <span class="milestone-metric-value" id="enabled-rules">-</span>
+                </div>
+                <div>
+                  <span class="milestone-metric-label">Pending</span>
+                  <span class="milestone-metric-value" id="merged-not-enabled">-</span>
+                </div>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill wip" id="enabled-progress" style="width: 0%"></div>
+              </div>
             </div>
           </div>
         </div>
         <div>
-          <dt>Coverage report missing</dt>
-          <dd id="coverage-missing">-</dd>
-          <div class="summary-subcards" aria-label="Coverage report missing breakdown">
-            <div class="summary-subcard">
-              <span class="summary-subcard-label">Resource-related rules</span>
-              <span class="summary-subcard-value" id="coverage-missing-resource">-</span>
+          <dt>Coverage reports</dt>
+          <dd id="coverage-total">-</dd>
+          <div class="summary-subcards" aria-label="Coverage reports breakdown">
+            <div class="milestone-subcard">
+              <div class="milestone-header">
+                <span class="milestone-title">Overall</span>
+                <span class="status-pill wip" id="coverage-status">In progress</span>
+              </div>
+              <div class="milestone-metrics">
+                <div>
+                  <span class="milestone-metric-label">Available</span>
+                  <span class="milestone-metric-value" id="coverage-available">-</span>
+                </div>
+                <div>
+                  <span class="milestone-metric-label">Missing</span>
+                  <span class="milestone-metric-value" id="coverage-missing">-</span>
+                </div>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill wip" id="coverage-progress" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="summary-subcard">
-              <span class="summary-subcard-label">Non-resource-related rules</span>
-              <span class="summary-subcard-value" id="coverage-missing-non-resource">-</span>
+            <div class="milestone-subcard">
+              <div class="milestone-header">
+                <span class="milestone-title">Missing breakdown</span>
+                <span class="status-pill neutral" id="coverage-missing-pill">- missing</span>
+              </div>
+              <div class="milestone-metrics">
+                <div>
+                  <span class="milestone-metric-label">Resource-related</span>
+                  <span class="milestone-metric-value" id="coverage-missing-resource">-</span>
+                </div>
+                <div>
+                  <span class="milestone-metric-label">Non-resource</span>
+                  <span class="milestone-metric-value" id="coverage-missing-non-resource">-</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2072,7 +2197,7 @@
 </table></markdown-accessiblity-table>
       </div>
     </main>
-    <script type="module" src="summary.mjs?v=25552763efbe"></script>
+    <script type="module" src="summary.mjs?v=c680fd59fa58"></script>
     <script type="module" src="mapping.mjs?v=fadd5a1cca86"></script>
   </body>
 </html>

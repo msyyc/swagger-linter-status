@@ -145,7 +145,7 @@ test("published table produces the agreed summaries", async () => {
     ) }],
   };
   assert.deepEqual(calculateSummary(readTable(parsed)), {
-    "total-rules": 125, "valid-rules": 118,
+    "total-rules": 127, "valid-rules": 118,
     "implemented-rules": 118, "not-implemented-rules": 0,
     "enabled-rules": 82, "merged-not-enabled": 36,
     "coverage-total": 86, "coverage-available": 86, "coverage-missing": 0,
@@ -233,10 +233,15 @@ test("published table produces the agreed summaries", async () => {
   for (const name of [
     "XmsPathsMustOverloadPaths", "XmsParameterLocation", "ResourceHasXMsResourceEnabled",
     "Rpaas_ResourceProvisioningState", "GuidUsage", "XmsClientName", "ExtensionResourcePathPattern",
+    "QueryParametersInCollectionGet", "ValidQueryParametersForPointOperations",
   ]) {
     assert.equal(cell(rules.get(name), "Is valid error rule").textContent, "No");
     assert.equal(cell(rules.get(name), "Status").textContent, "-");
     assert.equal(cell(rules.get(name), "Enabled in Spec repo").textContent, "No");
+  }
+  for (const name of ["QueryParametersInCollectionGet", "ValidQueryParametersForPointOperations"]) {
+    assert.equal(cell(rules.get(name), "notes").textContent, "Staging-only Swagger rule; not a valid error rule.");
+    assert.equal(cell(rules.get(name), "coverage report").textContent, "-");
   }
   const summary = calculateSummary(readTable(parsed));
   assert.equal(

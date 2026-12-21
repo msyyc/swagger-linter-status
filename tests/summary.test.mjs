@@ -147,7 +147,7 @@ test("published table produces the agreed summaries", async () => {
   assert.deepEqual(calculateSummary(readTable(parsed)), {
     "total-rules": 127, "valid-rules": 118,
     "implemented-rules": 118, "not-implemented-rules": 0,
-    "enabled-rules": 93, "merged-not-enabled": 25,
+    "enabled-rules": 111, "merged-not-enabled": 7,
     "coverage-total": 86, "coverage-available": 86, "coverage-missing": 0,
     "coverage-missing-resource": 0, "coverage-missing-non-resource": 0,
   });
@@ -203,6 +203,49 @@ test("published table produces the agreed summaries", async () => {
     assert.deepEqual(cell(rule, "notes").querySelectorAll().map((link) => link.href),
       [`${currentSpecsSource}/pnpm-lock.yaml#L459-L487`], name);
   }
+  const refreshedSpecsSource = "https://github.com/Azure/azure-rest-api-specs/blob/8e2a40a8f8e89f9b39930fe27b17c8b2af45bd4c";
+  for (const [native, line, names] of [
+    ["list-response-envelope", 43, [
+      "GetCollectionOnlyHasValueAndNextLink", "XmsPageableForListCalls",
+      "CollectionObjectPropertiesNaming", "XmsPageableMustHaveCorrespondingResponse",
+    ]],
+    ["use-standard-response-codes", 39, [
+      "NoErrorCodeResponses", "GetResponseCodes", "LroPatch202", "PatchResponseCodes",
+    ]],
+    ["no-unsafe-patch-body-properties", 45, [
+      "PatchBodyParametersSchema", "UnSupportedPatchProperties",
+      "ConsistentPatchProperties", "PatchPropertiesCorrespondToPutProperties",
+    ]],
+    ["no-localized-doc-links", 33, ["docLinkLocale"]],
+    ["use-standard-resource-path", 35, [
+      "PathContainsResourceType", "PathForNestedResource", "PathForTrackedResourceTypes",
+      "PathResourceProviderNamePascalCase", "PathResourceProviderMatchNamespace",
+    ]],
+  ]) {
+    for (const name of names) {
+      const rule = rules.get(name);
+      assert.equal(cell(rule, "Enabled in Spec repo").textContent, "Yes", name);
+      assert.ok(cell(rule, "tsp lib").textContent.endsWith(`/${native}`), name);
+      assert.deepEqual(cell(rule, "Enabled in Spec repo").querySelectorAll().map((link) => link.href),
+        [`${refreshedSpecsSource}/eng/typespec-rulesets/index.ts#L${line}`], name);
+      assert.ok(cell(rule, "notes").textContent.includes("ARM/Core and upstream rulesets 0.75.1"), name);
+      assert.ok(cell(rule, "notes").querySelectorAll().some(
+        (link) => link.href === `${refreshedSpecsSource}/pnpm-lock.yaml#L484-L501`,
+      ), name);
+    }
+  }
+  assert.deepEqual(
+    Array.from(rules).filter(([, rule]) =>
+      cell(rule, "Is valid error rule").textContent === "Yes" &&
+      cell(rule, "Enabled in Spec repo").textContent === "No",
+    ).map(([name]) => name),
+    [
+      "NestedResourcesMustHaveListOperation", "TopLevelResourcesListByResourceGroup",
+      "TopLevelResourcesListBySubscription", "TrackedResourcesMustHavePut",
+      "TrackedResourcePatchOperation", "OperationsApiResponseSchema",
+      "OperationsApiSchemaUsesCommonTypes",
+    ],
+  );
   const statuses = ["Done", "Doing", "Not started", "-"];
   let previousStatus = 0;
   let resourceRelatedYes = 0;
@@ -307,9 +350,9 @@ test("published table produces the agreed summaries", async () => {
     assert.equal(outputs["not-implemented-rules"].textContent, "0");
     assert.equal(outputs["implemented-status"].textContent, "Done");
     assert.equal(outputs["implemented-progress"].style.width, "100.0%");
-    assert.equal(outputs["enabled-rules"].textContent, "93");
+    assert.equal(outputs["enabled-rules"].textContent, "111");
     assert.equal(outputs["enabled-status"].textContent, "In progress");
-    assert.equal(outputs["enabled-progress"].style.width, "78.8%");
+    assert.equal(outputs["enabled-progress"].style.width, "94.1%");
     assert.equal(outputs["coverage-total"].textContent, "86");
     assert.equal(outputs["coverage-available"].textContent, "86");
     assert.equal(outputs["coverage-missing"].textContent, "0");
@@ -326,7 +369,7 @@ test("published table produces the agreed summaries", async () => {
     );
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "No";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "92");
+    assert.equal(outputs["enabled-rules"].textContent, "110");
     const origCov = parsed.tBodies[0].rows[0].cells[covIndex].textContent;
     parsed.tBodies[0].rows[0].cells[covIndex].textContent = origCov === "No" ? "migration.md" : "No";
     onChange();
@@ -334,15 +377,15 @@ test("published table produces the agreed summaries", async () => {
     parsed.tBodies[0].rows[0].cells[covIndex].textContent = origCov;
     parsed.tBodies[0].rows[0].cells[enabledIndex].textContent = "Yes";
     onChange();
-    assert.equal(outputs["enabled-rules"].textContent, "93");
+    assert.equal(outputs["enabled-rules"].textContent, "111");
     assert.equal(outputs["coverage-missing"].textContent, "0");
     const mergedRule = rules.get("NestedResourcesMustHaveListOperation");
     cell(mergedRule, "PR merged time").textContent = "-";
     onChange();
-    assert.equal(outputs["merged-not-enabled"].textContent, "24");
+    assert.equal(outputs["merged-not-enabled"].textContent, "6");
     cell(mergedRule, "PR merged time").textContent = "2026-12-11";
     onChange();
-    assert.equal(outputs["merged-not-enabled"].textContent, "25");
+    assert.equal(outputs["merged-not-enabled"].textContent, "7");
   } finally {
     delete globalThis.document;
     delete globalThis.MutationObserver;
